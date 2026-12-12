@@ -49,11 +49,6 @@ const PERMISSION_LABELS: Record<Permission, string> = {
   "explore.shop": "Manage shop products",
   "explore.awards": "Run awards, review nominations & announce winners",
   "explore.configure": "Configure organisation & Explore modules",
-  "intelligence.access": "Intelligence Hub: access (executives & administrators)",
-  "intelligence.finance": "Intelligence Hub: view financial data",
-  "intelligence.workforce": "Intelligence Hub: view workforce data",
-  "intelligence.publish": "Intelligence Hub: publish reports & record insights",
-  "intelligence.data": "Intelligence Hub: manage datasets, sources & schedules",
 };
 
 /* People & Access ------------------------------------------------------------------ */

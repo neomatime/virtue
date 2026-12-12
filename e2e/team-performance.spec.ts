@@ -29,7 +29,7 @@ test("assigning work updates the dashboard and the member view", async ({ page }
   const dialog = page.getByRole("dialog");
   await choose(page, dialog.getByLabel("Team member"), "Anele Zulu");
   await dialog.getByLabel("Commitment").fill("Prepare usability findings deck");
-  await dialog.getByLabel("Deadline").fill("2026-12-04");
+  await dialog.getByLabel("Deadline").fill(new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10));
   await dialog.getByLabel("Effort estimate (hours)").fill("30");
   await dialog.getByRole("button", { name: "Assign" }).click();
   await expect(metric).not.toHaveText(before ?? "");

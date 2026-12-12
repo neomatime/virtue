@@ -46,12 +46,7 @@ export type Permission =
   | "explore.careers"
   | "explore.shop"
   | "explore.awards"
-  | "explore.configure"
-  | "intelligence.access"
-  | "intelligence.finance"
-  | "intelligence.workforce"
-  | "intelligence.publish"
-  | "intelligence.data";
+  | "explore.configure";
 
 export interface Role extends Entity {
   key: RoleKey;
