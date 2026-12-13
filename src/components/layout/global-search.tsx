@@ -46,7 +46,7 @@ export function GlobalSearch({ className }: { className?: string }) {
     const docs = (documents.data ?? [])
       .filter((d) => !d.deletedAt && d.name.toLowerCase().includes(q))
       .slice(0, 5)
-      .map((d) => ({ id: d.id, label: d.name, meta: `${d.category} · ${d.ownerTeam}`, href: d.folderId ? `/documents/${d.folderId}?doc=${d.id}` : `/documents?doc=${d.id}`, group: "Documents" as const }));
+      .map((d) => ({ id: d.id, label: d.name, meta: `${d.category} · ${d.ownerTeam}`, href: d.folderId ? `/explore/documents/${d.folderId}?doc=${d.id}` : `/explore/documents?doc=${d.id}`, group: "Documents" as const }));
     const learn = (courses.data ?? [])
       .filter((c) => c.status === "published" && (c.title.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q)))
       .slice(0, 5)
@@ -54,7 +54,7 @@ export function GlobalSearch({ className }: { className?: string }) {
     const pols = (policies.data ?? [])
       .filter((p) => p.status !== "archived" && (p.title.toLowerCase().includes(q) || p.code.toLowerCase().includes(q)))
       .slice(0, 5)
-      .map((p) => ({ id: p.id, label: p.title, meta: `${p.code} · ${p.domain}`, href: `/compliance/policies?policy=${p.id}`, group: "Policies" as const }));
+      .map((p) => ({ id: p.id, label: p.title, meta: `${p.code} · ${p.domain}`, href: `/explore/compliance/policies?policy=${p.id}`, group: "Policies" as const }));
     return [...docs, ...learn, ...pols];
   }, [query, documents.data, courses.data, policies.data]);
 

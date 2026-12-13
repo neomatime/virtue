@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("edits a Word document, saves a version and converts it to PDF", async ({ page }) => {
-  await page.goto("/documents");
+  await page.goto("/explore/documents");
   await page.getByRole("button", { name: "Actions for Change Management SOP.docx" }).click();
   await page.getByRole("menuitem", { name: "Edit in Word" }).click();
   await expect(page).toHaveURL(/\/documents\/edit\//);
@@ -27,7 +27,7 @@ test("edits a Word document, saves a version and converts it to PDF", async ({ p
 });
 
 test("edits cells in an Excel document", async ({ page }) => {
-  await page.goto("/documents");
+  await page.goto("/explore/documents");
   await page.getByRole("button", { name: "Actions for Risk Register.xlsx" }).click();
   await page.getByRole("menuitem", { name: "Edit in Excel" }).click();
   await page.getByRole("textbox", { name: "A2", exact: true }).fill("R-001");
@@ -39,7 +39,7 @@ test("edits cells in an Excel document", async ({ page }) => {
 });
 
 test("expands the editor and a PDF preview to full view", async ({ page }) => {
-  await page.goto("/documents");
+  await page.goto("/explore/documents");
   await page.getByRole("button", { name: "Actions for Change Management SOP.docx" }).click();
   await page.getByRole("menuitem", { name: "Edit in Word" }).click();
   await page.getByRole("button", { name: "Expand editor" }).click();

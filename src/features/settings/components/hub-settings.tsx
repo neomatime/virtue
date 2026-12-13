@@ -151,7 +151,7 @@ function HubEditor({ config, news, canEdit }: { config: OrganisationConfig; news
             );
           })}
         </ul>
-        <p className="mt-3 text-xs text-slate">Manage the documents themselves in <Link href="/documents" className="text-teal-strong hover:underline">Documents</Link>.</p>
+        <p className="mt-3 text-xs text-slate">Manage the documents themselves in <Link href="/explore/documents" className="text-teal-strong hover:underline">Documents</Link>.</p>
       </SettingsPanel>
 
       <SettingsPanel

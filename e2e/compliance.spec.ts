@@ -6,7 +6,7 @@ test("acknowledging a policy updates the obligation and the overview", async ({ 
   await signIn(page);
   await expect(page.getByRole("region", { name: "My Compliance" }).getByText("1 pending")).toBeVisible();
 
-  await page.goto("/compliance/policies?policy=pol-infosec");
+  await page.goto("/explore/compliance/policies?policy=pol-infosec");
   const dialog = page.getByRole("dialog");
   await expect(dialog).toContainText("Information Security Policy");
   await expect(dialog.getByRole("button", { name: "Acknowledge policy" })).toBeDisabled();
@@ -21,7 +21,7 @@ test("acknowledging a policy updates the obligation and the overview", async ({ 
 test("submitting the annual declaration is separate from acknowledging policies", async ({ page }) => {
   await fastNetwork(page);
   await signIn(page);
-  await page.goto("/compliance/obligations");
+  await page.goto("/explore/compliance/obligations");
   await page.getByRole("region", { name: "Annual declaration" }).getByRole("button", { name: "Complete declaration" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("radio", { name: "I need to disclose" }).first().click();
@@ -35,7 +35,7 @@ test("submitting the annual declaration is separate from acknowledging policies"
 test("withdrawing an assignment requires a reason", async ({ page }) => {
   await fastNetwork(page);
   await signIn(page);
-  await page.goto("/compliance/obligations");
+  await page.goto("/explore/compliance/obligations");
   await page.getByRole("button", { name: "Manage Update Risk Register" }).click();
   await page.getByRole("menuitem", { name: "Withdraw assignment" }).click();
   const confirm = page.getByRole("alertdialog");

@@ -250,7 +250,7 @@ export function CompliancePerformance() {
                     <SegmentLegend items={m.domains} />
                   </div>
                 </SectionCard>
-                <SectionCard title="Obligations & Actions" href="/compliance/obligations" linkLabel="View All">
+                <SectionCard title="Obligations & Actions" href="/explore/compliance/obligations" linkLabel="View All">
                   <ul className="divide-y divide-line">
                     {[
                       { icon: ClipboardCheck, title: "Total Obligations", text: "Regulatory, internal and client requirements.", value: live.length, tone: "neutral" as const },
@@ -269,10 +269,10 @@ export function CompliancePerformance() {
                 </SectionCard>
               </div>
               <div className="grid gap-5 xl:grid-cols-2">
-                <SectionCard title="Policy Compliance" description="Adherence to key policies and controls." href="/compliance/policies" linkLabel="View Policies">
+                <SectionCard title="Policy Compliance" description="Adherence to key policies and controls." href="/explore/compliance/policies" linkLabel="View Policies">
                   <BarList items={active.map((p) => ({ label: `${p.title} v${latestVersion(p)?.version}`, value: acknowledgementRate(p, acks.data!, b.users) }))} />
                 </SectionCard>
-                <SectionCard title="Upcoming Compliance Activities" href="/compliance" linkLabel="View Calendar">
+                <SectionCard title="Upcoming Compliance Activities" href="/explore/compliance" linkLabel="View Calendar">
                   <ul className="divide-y divide-line">
                     {events.data!.filter((e) => new Date(e.startsAt) > new Date()).sort((a, z) => a.startsAt.localeCompare(z.startsAt)).slice(0, 3).map((e) => (
                       <li key={e.id} className="flex items-center gap-4 py-3">

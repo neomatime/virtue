@@ -77,7 +77,7 @@ export function PerformanceOverview() {
                 </div>
                 {[
                   { icon: GraduationCap, title: "Improve Learning Completion", target: "≥ 90%", current: `${Math.round(m.learningCompletion)}%`, href: "/learning" },
-                  { icon: AlertTriangle, title: "Close Open Obligations", target: "0", current: String(open), href: "/compliance/obligations" },
+                  { icon: AlertTriangle, title: "Close Open Obligations", target: "0", current: String(open), href: "/explore/compliance/obligations" },
                   { icon: Target, title: "Drive Team Engagement", target: "≥ 90%", current: `${Math.round(m.teamEffectiveness)}%`, href: "/performance/learning" },
                 ].map(({ icon: Icon, title, target, current, href }) => (
                   <Link key={title} href={href} className="group flex items-center gap-4 bg-white p-5 transition-colors hover:bg-mist-soft">

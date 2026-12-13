@@ -78,9 +78,9 @@ export function seedExplore(clock: SeedClock) {
         { id: "sys-esign", name: "eSign", description: "Electronic signatures & approvals", icon: "signature", url: null, learnHref: null, visible: true },
       ],
       resources: [
-        { id: "res-assets", title: "Company Assets", description: "Images, brand media & logos", icon: "image", includes: ["Approved company photographs", "Brand imagery", "Logos", "Brand guidelines", "Marketing assets", "Product imagery", "Downloadable media"], href: "/documents/f-brand", visible: true },
-        { id: "res-templates", title: "Templates", description: "Presentations, documents & more", icon: "template", includes: ["PowerPoint presentation templates", "Word document templates", "Proposal templates", "Letterheads", "Report templates", "Email signatures"], href: "/documents/f-templates", visible: true },
-        { id: "res-policies", title: "Policies & Guidelines", description: "Company policies, SOPs & standards", icon: "book", includes: ["Company policies", "Standard operating procedures", "HR policies", "Governance documents", "Organisational standards"], href: "/documents/f-policies", visible: true },
+        { id: "res-assets", title: "Company Assets", description: "Images, brand media & logos", icon: "image", includes: ["Approved company photographs", "Brand imagery", "Logos", "Brand guidelines", "Marketing assets", "Product imagery", "Downloadable media"], href: "/explore/documents/f-brand", visible: true },
+        { id: "res-templates", title: "Templates", description: "Presentations, documents & more", icon: "template", includes: ["PowerPoint presentation templates", "Word document templates", "Proposal templates", "Letterheads", "Report templates", "Email signatures"], href: "/explore/documents/f-templates", visible: true },
+        { id: "res-policies", title: "Policies & Guidelines", description: "Company policies, SOPs & standards", icon: "book", includes: ["Company policies", "Standard operating procedures", "HR policies", "Governance documents", "Organisational standards"], href: "/explore/documents/f-policies", visible: true },
         { id: "res-learning", title: "Learning Library", description: "Courses, product learning & training", icon: "graduation", includes: ["Internal product training", "Service and retainer training", "Employee onboarding", "Professional learning materials"], href: "/learning/library", visible: true },
       ],
       hiddenSections: [],

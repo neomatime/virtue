@@ -172,7 +172,7 @@ export function GeneralSettings() {
               </SettingsPanel>
               <SettingsPanel title="Compliance Settings" description="Manage policies, declarations and cadence." icon={ShieldCheck}>
                 <ul className="divide-y divide-line">
-                  <SummaryLink href="/compliance/policies" icon={Layers} label="Policy Library" value={<Badge tone="info">{policies.data!.filter((p) => p.status !== "archived").length}</Badge>} />
+                  <SummaryLink href="/explore/compliance/policies" icon={Layers} label="Policy Library" value={<Badge tone="info">{policies.data!.filter((p) => p.status !== "archived").length}</Badge>} />
                   <SummaryLink href="/settings/compliance" icon={ShieldCheck} label="Compliance Cadence" value={<Badge tone="teal" className="capitalize">{org.data!.complianceCadence}</Badge>} />
                 </ul>
               </SettingsPanel>

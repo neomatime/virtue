@@ -31,9 +31,9 @@ import { greeting, quarterLabel } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
 const MODULES = [
-  { title: "Documents", text: "Store, organise and manage information.", href: "/documents", icon: FileText },
+  { title: "Documents", text: "Store, organise and manage information.", href: "/explore/documents", icon: FileText },
   { title: "Learning", text: "Training, product knowledge and assessments.", href: "/learning", icon: PlayCircle },
-  { title: "Compliance", text: "Policies, declarations and obligations.", href: "/compliance", icon: ShieldCheck },
+  { title: "Compliance", text: "Policies, declarations and obligations.", href: "/explore/compliance", icon: ShieldCheck },
   { title: "Performance", text: "KPIs, reviews and professional development.", href: "/performance", icon: BarChart3 },
   { title: "Generate", text: "Create documents from approved templates.", href: "/generate", icon: Layers, future: true },
 ];
@@ -164,7 +164,7 @@ function MyCompliance({ userId }: { userId: string }) {
   const declarations = useDeclarations();
   const obligations = useObligations();
   return (
-    <SectionCard title="My Compliance" href="/compliance" linkLabel="View Compliance">
+    <SectionCard title="My Compliance" href="/explore/compliance" linkLabel="View Compliance">
       <QueryBoundary queries={[policies, acks, declarations, obligations]}>
         {() => (
           <ul className="divide-y divide-line">
@@ -187,10 +187,10 @@ function MyCompliance({ userId }: { userId: string }) {
 function QuickLinks() {
   const [support, setSupport] = useState(false);
   const links = [
-    { label: "Employee Resources", href: "/documents/f-hr", icon: Users },
+    { label: "Employee Resources", href: "/explore/documents/f-hr", icon: Users },
     { label: "HIMARK Learning Paths", href: "/learning/library", icon: BookOpen },
     { label: "My Qualifications & Studies", href: "/performance/individual-development", icon: GraduationCap },
-    { label: "Company Policies", href: "/compliance/policies", icon: CalendarRange },
+    { label: "Company Policies", href: "/explore/compliance/policies", icon: CalendarRange },
   ];
   const item = "flex items-center gap-3 px-4 py-3 text-sm text-graphite transition-colors hover:text-teal-strong lg:justify-center";
   return (

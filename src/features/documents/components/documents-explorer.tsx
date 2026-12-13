@@ -215,7 +215,7 @@ export function DocumentsExplorer({ folderId = null }: { folderId?: ID | null })
                 <DropdownMenuSeparator />
                 {officeOf(doc) ? (
                   <>
-                    <DropdownMenuItem onSelect={() => router.push(`/documents/edit/${doc.id}`)}>
+                    <DropdownMenuItem onSelect={() => router.push(`/explore/documents/edit/${doc.id}`)}>
                       <FilePen /> Edit in {OFFICE_APP[officeOf(doc)!]}
                     </DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => convertToPdf.mutate(doc.id)}>
@@ -276,7 +276,7 @@ export function DocumentsExplorer({ folderId = null }: { folderId?: ID | null })
   if (folderMissing) {
     return (
       <div className="border border-line bg-white">
-        <EmptyState title="Folder not found" description="This folder was deleted or moved to the Recycle Bin." action={<Button onClick={() => router.push("/documents")}>Back to Documents</Button>} />
+        <EmptyState title="Folder not found" description="This folder was deleted or moved to the Recycle Bin." action={<Button onClick={() => router.push("/explore/documents")}>Back to Documents</Button>} />
       </div>
     );
   }
@@ -303,7 +303,7 @@ export function DocumentsExplorer({ folderId = null }: { folderId?: ID | null })
           }
           eyebrow={
             <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-sm text-navy">
-              <Link href="/documents" className="hover:text-teal-strong">
+              <Link href="/explore/documents" className="hover:text-teal-strong">
                 Documents
               </Link>
               {trail.map((f, i) => (
@@ -312,7 +312,7 @@ export function DocumentsExplorer({ folderId = null }: { folderId?: ID | null })
                   {i === trail.length - 1 ? (
                     <span aria-current="page">{f.name}</span>
                   ) : (
-                    <Link href={`/documents/${f.id}`} className="hover:text-teal-strong">
+                    <Link href={`/explore/documents/${f.id}`} className="hover:text-teal-strong">
                       {f.name}
                     </Link>
                   )}
@@ -383,7 +383,7 @@ export function DocumentsExplorer({ folderId = null }: { folderId?: ID | null })
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
               {subfolders.map((folder) => (
                 <li key={folder.id} className="group relative">
-                  <Link href={`/documents/${folder.id}`} className="flex h-[76px] items-center gap-4 border border-line bg-white px-5 transition-colors duration-200 hover:border-teal hover:bg-mist-soft">
+                  <Link href={`/explore/documents/${folder.id}`} className="flex h-[76px] items-center gap-4 border border-line bg-white px-5 transition-colors duration-200 hover:border-teal hover:bg-mist-soft">
                     <FolderIcon className="size-9 shrink-0 text-teal-strong" strokeWidth={1.2} aria-hidden />
                     <span className="min-w-0">
                       <span className="block truncate text-[15px] text-navy">{folder.name}</span>

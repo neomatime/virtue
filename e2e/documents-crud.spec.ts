@@ -4,7 +4,7 @@ import { fastNetwork, signIn } from "./helpers";
 test("create, upload, rename, delete, restore and purge documents", async ({ page }) => {
   await fastNetwork(page);
   await signIn(page);
-  await page.goto("/documents");
+  await page.goto("/explore/documents");
 
   // Create a folder
   await page.getByRole("button", { name: "New Folder" }).click();
@@ -39,20 +39,20 @@ test("create, upload, rename, delete, restore and purge documents", async ({ pag
   await expect(page.getByRole("row", { name: /board-minutes\.txt/ })).toHaveCount(0);
 
   // Restore from the Recycle Bin
-  await page.goto("/documents?view=recycle");
+  await page.goto("/explore/documents?view=recycle");
   await page.getByRole("button", { name: "Actions for board-minutes.txt" }).click();
   await page.getByRole("menuitem", { name: "Restore" }).click();
   await expect(page.getByRole("row", { name: /board-minutes\.txt/ })).toHaveCount(0);
 
   // Delete again and purge permanently
-  await page.goto("/documents");
+  await page.goto("/explore/documents");
   await page.getByPlaceholder("Search documents...").fill("board-minutes");
   await page.getByRole("button", { name: "Actions for board-minutes.txt" }).click();
   await page.getByRole("menuitem", { name: /Move to Recycle Bin/ }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Move to Recycle Bin" }).click();
   // Wait for the move to be saved before leaving the page.
   await expect(page.getByRole("row", { name: /board-minutes\.txt/ })).toHaveCount(0);
-  await page.goto("/documents?view=recycle");
+  await page.goto("/explore/documents?view=recycle");
   await page.getByRole("button", { name: "Actions for board-minutes.txt" }).click();
   await page.getByRole("menuitem", { name: "Delete permanently" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete permanently" }).click();
@@ -62,7 +62,7 @@ test("create, upload, rename, delete, restore and purge documents", async ({ pag
 test("changes persist across a page refresh", async ({ page }) => {
   await fastNetwork(page);
   await signIn(page);
-  await page.goto("/documents");
+  await page.goto("/explore/documents");
   await page.getByRole("button", { name: "New Folder" }).click();
   await page.getByLabel("Folder name").fill("Persistent Folder");
   await page.getByRole("button", { name: "Create folder" }).click();

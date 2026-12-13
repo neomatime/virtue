@@ -139,11 +139,11 @@ export function createSeedData(now = new Date()): SeedData {
 
   const notifications: Notification[] = (
     [
-      ["Information Security Policy v3.0 published", "Please review and acknowledge the updated policy by today.", "/compliance/policies", "compliance", false, 0],
+      ["Information Security Policy v3.0 published", "Please review and acknowledge the updated policy by today.", "/explore/compliance/policies", "compliance", false, 0],
       ["Cybersecurity training due in 5 days", "Complete Cybersecurity Essentials to stay compliant.", "/learning", "learning", false, 1],
       ["Q4 performance review scheduled", "Your review with Lerato Dlamini is booked for tomorrow at 14:00.", "/performance", "performance", false, 1],
       ["Funding request received", "Your Azure Solutions Architect exam request is awaiting approval.", "/performance/individual-development", "performance", true, 4],
-      ["Risk Register updated", "Ayesha Patel uploaded a new version of the Risk Register.", "/documents/f-compliance", "documents", true, 5],
+      ["Risk Register updated", "Ayesha Patel uploaded a new version of the Risk Register.", "/explore/documents/f-compliance", "documents", true, 5],
     ] as const
   ).map(([title, body, href, category, read, daysAgo], i) => ({
     id: `ntf-${i + 1}`,

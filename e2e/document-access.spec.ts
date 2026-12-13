@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 
 test("employees see read-only PDFs only", async ({ page }) => {
   await signInAs(page, /Naledi Mokoena/);
-  await page.goto("/documents?layout=list");
+  await page.goto("/explore/documents?layout=list");
   await expect(page.getByText("You can view and download the published PDF versions")).toBeVisible();
   await expect(page.getByRole("button", { name: /Upload Document/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "New Folder" })).toHaveCount(0);
@@ -19,7 +19,7 @@ test("employees see read-only PDFs only", async ({ page }) => {
 
 test("administrators see originals tagged admin-only and can switch PDF-only off", async ({ page }) => {
   await signIn(page);
-  await page.goto("/documents?layout=list");
+  await page.goto("/explore/documents?layout=list");
   await page.getByPlaceholder("Search documents...").fill(".docx");
   await expect(page.getByRole("row", { name: /\.docx/ }).first()).toContainText("Admins only");
 

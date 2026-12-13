@@ -98,7 +98,7 @@ export function DocumentPreview({
                 {office && canEdit ? (
                   <>
                     {onConvert ? <Button variant="secondary" size="sm" pending={converting} onClick={() => onConvert(doc)}><FileDown /> Convert to PDF</Button> : null}
-                    <Button asChild variant="secondary" size="sm"><Link href={`/documents/edit/${doc.id}`}><FilePen /> Edit in {OFFICE_APP[office]}</Link></Button>
+                    <Button asChild variant="secondary" size="sm"><Link href={`/explore/documents/edit/${doc.id}`}><FilePen /> Edit in {OFFICE_APP[office]}</Link></Button>
                   </>
                 ) : null}
                 <Button size="sm" disabled={!blob} onClick={() => blob && downloadBlob(version.fileName, blob)}>

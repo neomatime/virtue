@@ -51,7 +51,7 @@ export function DocumentSettings() {
                 <div className="bg-white p-4"><dt className="text-xs text-slate">PDFs employees can open</dt><dd className="text-2xl text-navy tabular-nums">{live.length - originals.length}</dd></div>
                 <div className="bg-white p-4"><dt className="text-xs text-slate">Originals only administrators see</dt><dd className="text-2xl text-navy tabular-nums">{pdfOnly ? originals.length : 0}</dd></div>
               </dl>
-              {pdfOnly && originals.length ? <p className="mt-3 flex items-center gap-2 text-sm text-slate"><FileText className="size-4 text-teal-strong" aria-hidden />To share one of these, open it in <Link href="/documents" className="text-teal-strong underline underline-offset-2">Documents</Link> and choose Convert to PDF.</p> : null}
+              {pdfOnly && originals.length ? <p className="mt-3 flex items-center gap-2 text-sm text-slate"><FileText className="size-4 text-teal-strong" aria-hidden />To share one of these, open it in <Link href="/explore/documents" className="text-teal-strong underline underline-offset-2">Documents</Link> and choose Convert to PDF.</p> : null}
             </SettingsPanel>
             <SettingsPanel title="Document administrators" description="Roles with the “Manage documents & folders” permission can upload, edit, convert, move and delete documents. Everyone else is read-only." icon={ShieldCheck}>
               <ul className="flex flex-wrap gap-2">{admins.map((r) => <li key={r.id}><Badge tone="teal">{r.name}</Badge></li>)}</ul>

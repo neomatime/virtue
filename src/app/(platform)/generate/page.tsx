@@ -21,7 +21,7 @@ export default function GeneratePage() {
           <p>It is intentionally not implemented in this prototype. Nothing on this page creates or sends documents.</p>
           <p>
             Until then, approved templates are available in{" "}
-            <Link href="/documents/f-templates" className="font-medium text-teal-strong hover:text-navy">
+            <Link href="/explore/documents/f-templates" className="font-medium text-teal-strong hover:text-navy">
               Documents &gt; Templates
             </Link>
             .

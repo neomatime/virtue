@@ -17,7 +17,7 @@ describe("Organisation hub configuration", () => {
     expect(c.hub?.systems.map((s) => s.name)).toEqual(["HiVE", "UNISON", "TRACE", "VESPER", "Microsoft 365", "Payroll", "eSign"]);
     // Systems without a real link stay honestly unconnected.
     expect(c.hub?.systems.find((s) => s.name === "Payroll")?.url).toBeNull();
-    expect(c.hub?.resources.map((r) => r.href)).toEqual(["/documents/f-brand", "/documents/f-templates", "/documents/f-policies", "/learning/library"]);
+    expect(c.hub?.resources.map((r) => r.href)).toEqual(["/explore/documents/f-brand", "/explore/documents/f-templates", "/explore/documents/f-policies", "/learning/library"]);
   });
 
   it("hides internal shortcuts and support from visitors", async () => {

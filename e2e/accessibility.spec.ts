@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { fastNetwork, signIn } from "./helpers";
 
-const PAGES = ["/overview", "/documents", "/learning", "/learning/library", "/compliance", "/compliance/policies", "/performance", "/performance/individual-development", "/kpis", "/kpis/approvals", "/my-journey", "/my-journey?tab=roadmap", "/my-journey?tab=portfolio", "/my-journey?tab=achievements", "/my-journey?tab=timeline", "/kpis/work", "/kpis/work?tab=log", "/performance/team", "/settings", "/settings/structure", "/documents/edit/doc-5", "/documents/edit/doc-27", "/settings/branding", "/explore/awards", "/explore/awards/aw-delivery", "/explore/awards/aw-innovation", "/explore", "/explore/story", "/explore/people", "/explore/people/roles/pos-eng-3", "/explore/life", "/explore/careers", "/explore/careers/job-1", "/explore/news", "/explore/news/news-1", "/explore/shop", "/explore/shop/prd-1", "/explore/shop/cart"];
+const PAGES = ["/overview", "/explore/documents", "/learning", "/learning/library", "/explore/compliance", "/explore/compliance/policies", "/performance", "/performance/individual-development", "/kpis", "/kpis/approvals", "/my-journey", "/my-journey?tab=roadmap", "/my-journey?tab=portfolio", "/my-journey?tab=achievements", "/my-journey?tab=timeline", "/kpis/work", "/kpis/work?tab=log", "/performance/team", "/settings", "/settings/structure", "/explore/documents/edit/doc-5", "/explore/documents/edit/doc-27", "/settings/branding", "/explore/awards", "/explore/awards/aw-delivery", "/explore/awards/aw-innovation", "/explore", "/explore/story", "/explore/people", "/explore/people/roles/pos-eng-3", "/explore/life", "/explore/careers", "/explore/careers/job-1", "/explore/news", "/explore/news/news-1", "/explore/shop", "/explore/shop/prd-1", "/explore/shop/cart"];
 
 test("sign-in page has no serious accessibility violations", async ({ page }) => {
   await page.goto("/");
@@ -27,7 +27,7 @@ for (const path of PAGES) {
 test("the main navigation works with the keyboard", async ({ page }) => {
   await fastNetwork(page);
   await signIn(page);
-  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Documents" }).focus();
+  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Learning" }).focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/documents/);
+  await expect(page).toHaveURL(/\/learning/);
 });

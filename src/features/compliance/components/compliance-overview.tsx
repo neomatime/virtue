@@ -23,9 +23,9 @@ const DOMAIN_ICONS: Record<ComplianceDomain, React.ReactNode> = {
 };
 
 function taskHref(o: ComplianceObligation) {
-  if (o.kind === "policy-acknowledgement") return `/compliance/policies?policy=${o.linkedPolicyId}`;
+  if (o.kind === "policy-acknowledgement") return `/explore/compliance/policies?policy=${o.linkedPolicyId}`;
   if (o.kind === "training") return `/learning/library/${o.linkedCourseId}`;
-  return "/compliance/obligations";
+  return "/explore/compliance/obligations";
 }
 
 export function ComplianceOverview() {
@@ -67,14 +67,14 @@ export function ComplianceOverview() {
       </QueryBoundary>
 
       <div className="grid gap-5 xl:grid-cols-3">
-        <SectionCard title="Compliance Obligations" href="/compliance/obligations" linkLabel="View All Obligations">
+        <SectionCard title="Compliance Obligations" href="/explore/compliance/obligations" linkLabel="View All Obligations">
           <QueryBoundary queries={[obligations]}>
             {() => <BarList items={domainScores(obligations.data!).map((d) => ({ ...d, icon: DOMAIN_ICONS[d.label as ComplianceDomain] }))} />}
           </QueryBoundary>
           <p className="mt-4 text-xs text-slate">Share of obligations completed or not yet overdue, by domain.</p>
         </SectionCard>
 
-        <SectionCard title="My Compliance Tasks" href="/compliance/obligations" linkLabel="View All Tasks">
+        <SectionCard title="My Compliance Tasks" href="/explore/compliance/obligations" linkLabel="View All Tasks">
           <QueryBoundary queries={[obligations]}>
             {() => {
               const mine = obligations.data!
@@ -107,7 +107,7 @@ export function ComplianceOverview() {
           </QueryBoundary>
         </SectionCard>
 
-        <SectionCard title="Compliance Calendar" href="/compliance/assessments" linkLabel="View Calendar">
+        <SectionCard title="Compliance Calendar" href="/explore/compliance/assessments" linkLabel="View Calendar">
           <QueryBoundary queries={[events]}>
             {() => (
               <ul className="divide-y divide-line">

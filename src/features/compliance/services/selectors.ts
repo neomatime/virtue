@@ -90,7 +90,7 @@ export function myComplianceSummary(
       done: pending.length === 0,
       status: pending.length === 0 ? "Up to date" : `${pending.length} pending`,
       tone: pending.length === 0 ? "teal" : "amber",
-      href: "/compliance/policies",
+      href: "/explore/compliance/policies",
     },
     {
       key: "declaration",
@@ -98,7 +98,7 @@ export function myComplianceSummary(
       done: !declDue,
       status: declDue ? declDue.label : "Completed",
       tone: declDue ? (declDue.tone === "overdue" ? "danger" : "amber") : "success",
-      href: "/compliance/obligations",
+      href: "/explore/compliance/obligations",
     },
     {
       key: "training",
@@ -114,7 +114,7 @@ export function myComplianceSummary(
       done: cocState !== "pending",
       status: cocState === "pending" ? "Action required" : "Acknowledged",
       tone: cocState === "pending" ? "amber" : "success",
-      href: "/compliance/policies",
+      href: "/explore/compliance/policies",
     },
   ];
 }

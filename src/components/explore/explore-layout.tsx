@@ -20,6 +20,12 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useBlobUrl } from "./explore-ui";
 import { AccountMenu } from "./experience-switcher";
 
+/** Company records shown to signed-in employees, after the configurable intranet sections. */
+const RECORD_LINKS = [
+  { href: "/explore/documents", label: "Documents" },
+  { href: "/explore/compliance", label: "Compliance" },
+];
+
 function useHydrated() {
   return useSyncExternalStore(
     (cb) => useSessionStore.persist.onFinishHydration(cb),
@@ -102,19 +108,23 @@ export function ExploreHeader() {
   const [open, setOpen] = useState(false);
   const sections = config.data ? enabledSections(config.data) : [];
 
+  const entries = [
+    ...sections.map((s) => ({ href: SECTION_PATH[s], label: navLabel(config.data!, s) })),
+    ...(hydrated && signedIn ? RECORD_LINKS : []),
+  ];
+
   const links = (onNavigate?: () => void, mobile?: boolean) =>
-    sections.map((s) => {
-      const href = SECTION_PATH[s];
+    entries.map(({ href, label }) => {
       const active = isActive(pathname, href);
       return (
-        <li key={s}>
+        <li key={href}>
           <Link
             href={href}
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
-            className={cn("relative block whitespace-nowrap transition-colors duration-150", mobile ? "px-4 py-3 text-[15px]" : "py-2 text-[14px]", active ? "text-navy" : "text-slate hover:text-navy")}
+            className={cn("relative block whitespace-nowrap transition-colors duration-150", mobile ? "px-4 py-3 text-[15px]" : "py-2 text-[13px] 2xl:text-[14px]", active ? "text-navy" : "text-slate hover:text-navy")}
           >
-            {navLabel(config.data!, s)}
+            {label}
             {active && !mobile ? <motion.span layoutId="explore-nav" className="absolute inset-x-0 -bottom-[22px] h-[2px] bg-teal" transition={{ duration: 0.2 }} /> : null}
           </Link>
         </li>
@@ -123,7 +133,7 @@ export function ExploreHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-6 px-5 md:px-10">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-4 px-5 md:px-10 2xl:gap-6">
         <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Open Explore navigation" onClick={() => setOpen(true)}>
           <Menu className="size-5" />
         </Button>
@@ -131,7 +141,7 @@ export function ExploreHeader() {
           {config.data ? <OrgWordmark config={config.data} /> : <Skeleton className="h-6 w-32" />}
         </Link>
         <nav aria-label="Explore" className="hidden flex-1 xl:block">
-          <ul className="flex items-center justify-center gap-7">{config.data ? links() : null}</ul>
+          <ul className="flex items-center justify-center gap-3.5 2xl:gap-5">{config.data ? links() : null}</ul>
         </nav>
         <div className="ml-auto flex items-center gap-2 xl:ml-0">
           <ThemeToggle iconClassName="size-5" />
@@ -144,7 +154,7 @@ export function ExploreHeader() {
           {!hydrated ? null : signedIn ? (
             <>
               <Button asChild variant="secondary" size="sm" className="hidden sm:inline-flex">
-                <Link href="/overview"><LayoutGrid /> Workspace</Link>
+                <Link href="/overview" aria-label="Workspace"><LayoutGrid /> <span className="xl:hidden 2xl:inline">Workspace</span></Link>
               </Button>
               <AccountMenu variant="explore" />
             </>
@@ -166,6 +176,8 @@ export function ExploreHeader() {
 export function ExploreFooter() {
   const config = useExploreConfig();
   const c = config.data;
+  const hydrated = useHydrated();
+  const signedIn = useSessionStore((s) => !!s.userId);
   return (
     <footer className="mt-24 border-t border-line bg-offwhite">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:px-10">
@@ -175,7 +187,7 @@ export function ExploreFooter() {
         </div>
         <nav aria-label="Footer">
           <p className="mb-3 text-xs font-medium tracking-[0.2em] text-slate uppercase">Explore</p>
-          <ul className="space-y-2 text-sm">{c ? enabledSections(c).map((s) => <li key={s}><Link className="text-graphite hover:text-teal-strong" href={SECTION_PATH[s]}>{navLabel(c, s)}</Link></li>) : null}</ul>
+          <ul className="space-y-2 text-sm">{c ? enabledSections(c).map((s) => <li key={s}><Link className="text-graphite hover:text-teal-strong" href={SECTION_PATH[s]}>{navLabel(c, s)}</Link></li>) : null}{hydrated && signedIn ? RECORD_LINKS.map((l) => <li key={l.href}><Link className="text-graphite hover:text-teal-strong" href={l.href}>{l.label}</Link></li>) : null}</ul>
         </nav>
         <div className="text-sm text-graphite">
           <p className="mb-3 text-xs font-medium tracking-[0.2em] text-slate uppercase">Contact</p>

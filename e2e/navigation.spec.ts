@@ -15,9 +15,7 @@ test("every module is reachable from the floating sidebar and tabs", async ({ pa
   await signIn(page);
   const nav = page.getByRole("navigation", { name: "Primary" });
   for (const [label, heading] of [
-    ["Documents", "Documents"],
     ["Learning", "Learning"],
-    ["Compliance", "Compliance"],
     ["Performance", "Performance"],
     ["Generate", "Generate"],
     ["Settings", "Settings"],
@@ -31,6 +29,36 @@ test("every module is reachable from the floating sidebar and tabs", async ({ pa
     await page.getByRole("navigation", { name: "Performance sections" }).getByRole("link", { name: tab }).click();
     await expect(page.getByRole("link", { name: tab })).toHaveAttribute("aria-current", "page");
   }
+});
+
+test("Documents and Compliance live in the intranet, not the Workspace sidebar", async ({ page }) => {
+  await signIn(page);
+  const sidebar = page.getByRole("navigation", { name: "Primary" });
+  await expect(sidebar.getByRole("link", { name: /^(Documents|Compliance)/ })).toHaveCount(0);
+  await page.goto("/explore");
+  const intranet = page.getByRole("navigation", { name: "Explore", exact: true });
+  for (const area of ["Documents", "Compliance"]) {
+    await intranet.getByRole("link", { name: area }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(area);
+    await expect(intranet.getByRole("link", { name: area })).toHaveAttribute("aria-current", "page");
+  }
+});
+
+test("old Documents and Compliance addresses redirect to the intranet", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/documents?layout=list");
+  await expect(page).toHaveURL(/\/explore\/documents\?layout=list$/);
+  await page.goto("/compliance/policies");
+  await expect(page).toHaveURL(/\/explore\/compliance\/policies$/);
+});
+
+test("Documents and Compliance are never public", async ({ page }) => {
+  for (const path of ["/explore/documents", "/explore/compliance/policies"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/$/);
+  }
+  await page.goto("/explore");
+  await expect(page.getByRole("navigation", { name: "Explore", exact: true }).getByRole("link", { name: /^(Documents|Compliance)$/ })).toHaveCount(0);
 });
 
 test("global search finds a policy and opens it", async ({ page }) => {

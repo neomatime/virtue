@@ -57,7 +57,7 @@ export function ObligationsPage() {
 
   const primaryAction = (o: ComplianceObligation) => {
     if (o.status === "completed" || o.status === "withdrawn" || o.assigneeId !== user?.id) return null;
-    if (o.kind === "policy-acknowledgement") return <Button size="sm" variant="secondary" onClick={() => router.push(`/compliance/policies?policy=${o.linkedPolicyId}`)}>Review policy</Button>;
+    if (o.kind === "policy-acknowledgement") return <Button size="sm" variant="secondary" onClick={() => router.push(`/explore/compliance/policies?policy=${o.linkedPolicyId}`)}>Review policy</Button>;
     if (o.kind === "training") return <Button size="sm" variant="secondary" onClick={() => router.push(`/learning/library/${o.linkedCourseId}`)}>Open course</Button>;
     if (o.kind === "declaration") {
       const d = declarations.data?.find((x) => x.id === o.linkedDeclarationId);

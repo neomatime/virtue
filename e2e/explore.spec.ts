@@ -138,7 +138,7 @@ test("the Overview hub gives employees systems, resources, celebrations, support
   await systems.getByRole("button", { name: "View all systems" }).click();
   await expect(page.getByRole("dialog")).toContainText("eSign");
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("region", { name: "Resources & assets" }).getByRole("link", { name: /Templates/ })).toHaveAttribute("href", "/documents/f-templates");
+  await expect(page.getByRole("region", { name: "Resources & assets" }).getByRole("link", { name: /Templates/ })).toHaveAttribute("href", "/explore/documents/f-templates");
   await expect(page.getByRole("region", { name: "Find support" })).toContainText("IT Support");
   await expect(page.getByRole("region", { name: "Upcoming events" })).toContainText("Year-end leadership briefing");
   const celebrations = page.getByRole("region", { name: "Celebrations" });

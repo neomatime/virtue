@@ -196,7 +196,7 @@ function EditorWorkspace({ doc }: { doc: DocumentRecord }) {
   const [dirty, setDirty] = useState(false);
   const [cells, setCellsState] = useState<string[][] | null>(null);
   const [saving, setSaving] = useState(false);
-  const folderHref = doc.folderId ? `/documents/${doc.folderId}` : "/documents";
+  const folderHref = doc.folderId ? `/explore/documents/${doc.folderId}` : "/explore/documents";
   // Window mode keeps the Save dialog, menus and tooltips visible while expanded.
   const { attach: attachView, expanded: viewExpanded, toggle: toggleView, expandedClassName: viewExpandedClass } = useExpandable({ mode: "window" });
 
@@ -279,8 +279,8 @@ export function OfficeEditorPage({ documentId }: { documentId: string }) {
   if (documents.isPending || loading) return <div className="space-y-3" role="status" aria-label="Loading"><Skeleton className="h-12" /><Skeleton className="h-[60vh]" /></div>;
   const doc = documents.data?.find((d) => d.id === documentId && !d.deletedAt);
   const version = doc ? latest(doc) : undefined;
-  if (!doc || !version) return <EmptyState title="Document not found" description="It may have been moved to the Recycle Bin." action={<Button asChild variant="secondary"><Link href="/documents">Back to Documents</Link></Button>} />;
-  if (!officeKind(version.fileName)) return <EmptyState title="This file type can't be edited here" description="Word and Excel documents can be edited in VIRTUE." action={<Button asChild variant="secondary"><Link href="/documents">Back to Documents</Link></Button>} />;
-  if (!can("documents.manage")) return <EmptyState title="Editing needs document permissions" description="Ask a document administrator for access. You can still preview and download documents." action={<Button asChild variant="secondary"><Link href="/documents">Back to Documents</Link></Button>} />;
+  if (!doc || !version) return <EmptyState title="Document not found" description="It may have been moved to the Recycle Bin." action={<Button asChild variant="secondary"><Link href="/explore/documents">Back to Documents</Link></Button>} />;
+  if (!officeKind(version.fileName)) return <EmptyState title="This file type can't be edited here" description="Word and Excel documents can be edited in VIRTUE." action={<Button asChild variant="secondary"><Link href="/explore/documents">Back to Documents</Link></Button>} />;
+  if (!can("documents.manage")) return <EmptyState title="Editing needs document permissions" description="Ask a document administrator for access. You can still preview and download documents." action={<Button asChild variant="secondary"><Link href="/explore/documents">Back to Documents</Link></Button>} />;
   return <EditorWorkspace key={`${doc.id}-${version.version}`} doc={doc} />;
 }

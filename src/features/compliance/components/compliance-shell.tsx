@@ -9,12 +9,12 @@ import { usePermissions } from "@/hooks/use-data";
 import { ObligationDialog } from "./obligation-dialogs";
 
 export const COMPLIANCE_TABS = [
-  { label: "Overview", href: "/compliance" },
-  { label: "Obligations", href: "/compliance/obligations" },
-  { label: "Policies & Controls", href: "/compliance/policies" },
-  { label: "Assessments", href: "/compliance/assessments" },
-  { label: "Incidents", href: "/compliance/incidents" },
-  { label: "Reports", href: "/compliance/reports" },
+  { label: "Overview", href: "/explore/compliance" },
+  { label: "Obligations", href: "/explore/compliance/obligations" },
+  { label: "Policies & Controls", href: "/explore/compliance/policies" },
+  { label: "Assessments", href: "/explore/compliance/assessments" },
+  { label: "Incidents", href: "/explore/compliance/incidents" },
+  { label: "Reports", href: "/explore/compliance/reports" },
 ];
 
 export function ComplianceShell({ children, actions }: { children: React.ReactNode; actions?: React.ReactNode }) {

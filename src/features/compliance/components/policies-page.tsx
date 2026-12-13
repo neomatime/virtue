@@ -198,7 +198,7 @@ function PolicyModal({ policy, acks, onOpenChange, onEdit, onPublish, onArchive 
             {latest?.summary ? <p className="border-l-[3px] border-teal bg-mist-soft px-4 py-2 text-sm text-graphite">{latest.summary}</p> : null}
             <RichText text={latest?.body || "No content yet."} />
             {policy.documentId ? (
-              <Link href={`/documents?doc=${policy.documentId}`} className="inline-flex items-center gap-2 text-sm font-medium text-teal-strong hover:text-navy">
+              <Link href={`/explore/documents?doc=${policy.documentId}`} className="inline-flex items-center gap-2 text-sm font-medium text-teal-strong hover:text-navy">
                 <FileText className="size-4" /> Open controlled document
               </Link>
             ) : null}
