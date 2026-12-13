@@ -20,7 +20,8 @@ import { LearningShell } from "./learning-shell";
 
 export function MyLearningPage() {
   const router = useRouter();
-  const { data: user } = useCurrentUser();
+  const currentUser = useCurrentUser();
+  const user = currentUser.data;
   const courses = useCourses();
   const assignments = useAssignments();
   const progress = useProgress();
@@ -34,7 +35,7 @@ export function MyLearningPage() {
     <LearningShell title="Learning" description="Build knowledge, develop skills and stay compliant with role-based learning." showShortcuts>
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_420px]">
         <section aria-label="My Learning" className="border border-line bg-white">
-          <QueryBoundary queries={[courses, assignments, progress, competence, assessments]} skeleton={<ListSkeleton rows={4} className="p-5" />}>
+          <QueryBoundary queries={[currentUser, courses, assignments, progress, competence, assessments]} skeleton={<ListSkeleton rows={4} className="p-5" />}>
             {() => {
               const all = sortForContinue(myLearning(user!.id, courses.data!, assignments.data!, progress.data!, { assessments: assessments.data!, competence: competence.data! }));
               const items = status ? all.filter((i) => i.summary.status === status) : all;
@@ -101,7 +102,7 @@ export function MyLearningPage() {
 
         <div className="flex flex-col gap-5">
           <SectionCard title="My Progress" description="Overall learning completion">
-            <QueryBoundary queries={[courses, assignments, progress, competence, assessments]}>
+            <QueryBoundary queries={[currentUser, courses, assignments, progress, competence, assessments]}>
               {() => {
                 const items = myLearning(user!.id, courses.data!, assignments.data!, progress.data!, { assessments: assessments.data!, competence: competence.data! });
                 const count = (s: LearningStatus) => items.filter((i) => i.summary.status === s).length;
@@ -122,7 +123,7 @@ export function MyLearningPage() {
           </SectionCard>
 
           <SectionCard title="Upcoming Training" href="/learning/calendar" linkLabel="View Calendar">
-            <QueryBoundary queries={[sessions]}>
+            <QueryBoundary queries={[currentUser, sessions]}>
               {() => {
                 const mine = sessions.data!
                   .filter((s) => s.registeredUserIds.includes(user!.id) && new Date(s.startsAt) > new Date())
