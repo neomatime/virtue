@@ -132,7 +132,7 @@ export function ExploreOverview() {
             <ul className="grid gap-6 md:grid-cols-3">
               {latestNews.map((n, i) => (
                 <Reveal as="li" key={n.id} delay={i * 0.04}>
-                    <Link href={`/explore/news/${n.id}`} className="group block border border-line bg-white transition-colors hover:border-steel">
+                    <Link href={`/explore/news/${n.id}`} className="lift group block border border-line bg-white hover:border-steel">
                       <ExploreImage image={n.image} className="aspect-[16/9] w-full" />
                       <div className="p-5">
                         <p className="text-xs text-slate">{n.category} · {formatDate(n.publishedAt)}</p>

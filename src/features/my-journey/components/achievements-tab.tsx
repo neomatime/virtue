@@ -110,7 +110,7 @@ export function AchievementsTab({ sources }: { sources: JourneySources & { items
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {recognition.slice(0, 6).map((r) => (
                 <li key={r.id}>
-                  <Link href={r.href ?? "#"} className="flex h-full flex-col gap-2 border border-line p-3 transition-colors hover:border-teal hover:bg-mist-soft">
+                  <Link href={r.href ?? "#"} className="lift flex h-full flex-col gap-2 border border-line p-3 hover:border-teal hover:bg-mist-soft">
                     <span className="flex items-center gap-2"><IconTile icon={KIND_ICON[r.kind]} className="size-8 [&>svg]:size-4" /><span className="text-xs text-slate">{r.source}</span></span>
                     <span className="text-sm font-medium text-navy">{r.title}</span>
                     <span className="mt-auto text-xs text-slate">{formatDate(r.date, "MMM yyyy")}</span>

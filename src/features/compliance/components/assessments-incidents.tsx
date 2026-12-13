@@ -210,7 +210,7 @@ export function IncidentsPage() {
   ];
   return (
     <ComplianceShell actions={<Button variant="secondary" onClick={() => setDialog({})}><AlertTriangle /> Report Incident</Button>}>
-      <QueryBoundary queries={[incidents, users]} skeleton={<TableSkeleton />}>
+      <QueryBoundary contentClassName="space-y-5" queries={[incidents, users]} skeleton={<TableSkeleton />}>
         {() => {
           const list = incidents.data!;
           return (

@@ -74,15 +74,15 @@ export function PopoverContent({ className, align = "end", sideOffset = 8, ...pr
 /* Tooltip ---------------------------------------------------------------- */
 
 export const TooltipProvider = TooltipPrimitive.Provider;
-export function Tooltip({ content, children, side = "top" }: { content: React.ReactNode; children: React.ReactNode; side?: "top" | "right" | "bottom" | "left" }) {
+export function Tooltip({ content, children, side = "top", disabled }: { content: React.ReactNode; children: React.ReactNode; side?: "top" | "right" | "bottom" | "left"; disabled?: boolean }) {
   return (
     <TooltipPrimitive.Root>
       <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
-      <TooltipPrimitive.Portal>
+      {disabled ? null : <TooltipPrimitive.Portal>
         <TooltipPrimitive.Content side={side} sideOffset={6} className="l1-menu z-50 max-w-64 bg-navy px-2.5 py-1.5 text-xs text-white">
           {content}
         </TooltipPrimitive.Content>
-      </TooltipPrimitive.Portal>
+      </TooltipPrimitive.Portal>}
     </TooltipPrimitive.Root>
   );
 }

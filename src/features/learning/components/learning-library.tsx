@@ -28,7 +28,7 @@ const SECTIONS: { key: LearningCollection; description: string; icon: typeof Lay
 function CourseTile({ course, compact }: { course: Course; compact: boolean }) {
   const modules = course.modules.length;
   return (
-    <Link href={`/learning/library/${course.id}`} className="group flex h-full border border-line bg-white transition-colors duration-200 hover:border-teal">
+    <Link href={`/learning/library/${course.id}`} className="lift group flex h-full border border-line bg-white hover:border-teal">
       {!compact ? <CourseCover seed={course.coverSeed} className="w-[38%] shrink-0" /> : null}
       <span className="flex min-w-0 flex-1 flex-col p-4">
         <span className="flex items-start justify-between gap-2">

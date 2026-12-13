@@ -1,0 +1,122 @@
+/*
+ * VIRTUE motion, matching the AVENUE build: long soft ease-outs for things arriving, a
+ * slow-fast-slow curve for things that change shape, and shorter exits.
+ */
+@theme {
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinema: cubic-bezier(0.76, 0, 0.18, 1);
+  --ease-leave: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ---- Screen to screen: the old screen lifts away while the header and sidebar hold still ---- */
+
+/* Starts at 1% opacity, not 0, so the browser still counts the content as painted straight away. */
+@keyframes rise-in { from { opacity: 0.01; translate: 0 18px; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes leave { to { opacity: 0; translate: 0 -12px; } }
+
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { display: none; }
+::view-transition-new(root) { animation: none; }
+::view-transition-old(.page-leave) { animation: leave 240ms var(--ease-leave) both; }
+::view-transition-new(.page-arrive) { animation: none; } /* its sections rise by themselves */
+::view-transition-group(app-header),
+::view-transition-group(app-aside) { animation: none; z-index: 100; }
+::view-transition-old(app-header),
+::view-transition-old(app-aside) { display: none; }
+::view-transition-new(app-header),
+::view-transition-new(app-aside) { animation: none; }
+
+/* The new screen builds itself from the top, one section after another. Most pages have one
+   wrapping element, so its children are the sections. */
+.page-enter > :only-child > *,
+.page-enter > :not(:only-child) { animation: rise-in 800ms var(--ease-glide) 100ms backwards; }
+.page-enter > :only-child > :nth-child(2),
+.page-enter > :nth-child(2) { animation-delay: 170ms; }
+.page-enter > :only-child > :nth-child(3),
+.page-enter > :nth-child(3) { animation-delay: 240ms; }
+.page-enter > :only-child > :nth-child(4),
+.page-enter > :nth-child(4) { animation-delay: 310ms; }
+.page-enter > :only-child > :nth-child(n + 5),
+.page-enter > :nth-child(n + 5) { animation-delay: 380ms; }
+
+/* Content settles in where a skeleton stood. */
+.content-arrive { animation: rise-in 600ms var(--ease-glide) backwards; }
+[role="tabpanel"] { animation: rise-in 600ms var(--ease-glide) backwards; }
+
+/* Table rows settle in order, again whenever a filter or sort brings new ones. */
+main tbody tr { animation: fade 600ms var(--ease-glide) 200ms backwards; }
+main tbody tr:nth-child(2) { animation-delay: 240ms; }
+main tbody tr:nth-child(3) { animation-delay: 280ms; }
+main tbody tr:nth-child(4) { animation-delay: 320ms; }
+main tbody tr:nth-child(n + 5) { animation-delay: 360ms; }
+
+/* ---- Charts and figures ---- */
+
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+[role="progressbar"] > * { animation: wipe 1.2s var(--ease-glide) 350ms backwards; }
+
+/* Bars inside <Reveal> grow from their baseline when they scroll into view. */
+.grow-x {
+  transform-origin: left;
+  transition:
+    scale 1.2s var(--ease-glide) calc(250ms + var(--i, 0) * 80ms),
+    width 800ms var(--ease-glide);
+}
+[data-revealed="false"] .grow-x { scale: 0 1; }
+
+/* ---- Sidebar: labels slide, fade and soften, and return in sequence ---- */
+
+.rail-label {
+  white-space: nowrap;
+  transition:
+    opacity 500ms var(--ease-glide) calc(180ms + var(--i, 0) * 35ms),
+    translate 700ms var(--ease-glide) calc(180ms + var(--i, 0) * 35ms),
+    filter 500ms var(--ease-glide) calc(180ms + var(--i, 0) * 35ms);
+}
+[data-collapsed="true"] .rail-label {
+  opacity: 0;
+  translate: -14px 0;
+  filter: blur(4px);
+  transition-delay: 0s;
+  transition-duration: 250ms;
+}
+
+/* ---- Dialogs, menus and drawers leave as gently as they arrive ---- */
+
+/* Dialogs are centred with the translate property, so their keyframes must carry it. */
+@keyframes l1-pop-in { from { opacity: 0; translate: -50% calc(-50% + 14px); scale: 0.985; } }
+@keyframes l1-pop-out { to { opacity: 0; translate: -50% calc(-50% + 8px); scale: 0.99; } }
+@keyframes l1-drop-in { from { opacity: 0; translate: 0 -8px; } }
+@keyframes l1-fade-out { to { opacity: 0; } }
+@keyframes l1-slide-right { from { transform: translateX(100%); } }
+@keyframes l1-slide-right-out { to { transform: translateX(100%); } }
+@keyframes l1-slide-left { from { transform: translateX(-100%); } }
+@keyframes l1-slide-left-out { to { transform: translateX(-100%); } }
+
+.l1-overlay[data-state="open"] { animation: fade 320ms var(--ease-glide); }
+.l1-overlay[data-state="closed"] { animation: l1-fade-out 240ms var(--ease-leave) forwards; }
+.l1-dialog[data-state="open"] { animation: l1-pop-in 420ms var(--ease-glide); }
+.l1-dialog[data-state="closed"] { animation: l1-pop-out 220ms var(--ease-leave) forwards; }
+.l1-menu[data-state="open"],
+.l1-menu[data-state="delayed-open"],
+.l1-menu[data-state="instant-open"] { animation: l1-drop-in 320ms var(--ease-glide); }
+.l1-menu[data-state="closed"] { animation: l1-fade-out 200ms var(--ease-leave) forwards; }
+.l1-sheet-right[data-state="open"] { animation: l1-slide-right 460ms var(--ease-glide); }
+.l1-sheet-right[data-state="closed"] { animation: l1-slide-right-out 300ms var(--ease-leave) forwards; }
+.l1-sheet-left[data-state="open"] { animation: l1-slide-left 460ms var(--ease-glide); }
+.l1-sheet-left[data-state="closed"] { animation: l1-slide-left-out 300ms var(--ease-leave) forwards; }
+
+/* ---- Clickable cards lift, only for pointers that can hover ---- */
+
+@media (hover: hover) {
+  .lift {
+    transition:
+      translate 500ms var(--ease-glide),
+      box-shadow 500ms var(--ease-glide),
+      border-color 300ms,
+      background-color 300ms,
+      color 300ms;
+  }
+  .lift:hover { translate: 0 -4px; box-shadow: var(--shadow-float); }
+}

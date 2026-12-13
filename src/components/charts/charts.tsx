@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useId } from "react";
 import { Area, AreaChart, Bar, CartesianGrid, ComposedChart, Legend, Line, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CountUp, Reveal } from "@/components/animations/motion";
 import { cn } from "@/lib/utils";
 
 /* Progress ring ---------------------------------------------------------- */
@@ -41,11 +42,11 @@ export function ProgressRing({
           strokeDasharray={circumference}
           initial={reduce ? false : { strokeDashoffset: circumference }}
           animate={{ strokeDashoffset: circumference * (1 - clamped / 100) }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.2, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-[28px] leading-none font-normal tracking-tight text-navy tabular">{label ?? `${Math.round(clamped)}%`}</span>
+        <span className="text-[28px] leading-none font-normal tracking-tight text-navy tabular">{label ?? <CountUp value={`${Math.round(clamped)}%`} />}</span>
         {sublabel ? <span className="mt-1.5 max-w-[70%] text-xs leading-tight text-slate">{sublabel}</span> : null}
       </div>
     </div>
@@ -95,7 +96,7 @@ export function SegmentDonut({
         })}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-[30px] leading-none text-navy tabular">{centre}</span>
+        <span className="text-[30px] leading-none text-navy tabular"><CountUp value={centre} /></span>
         <span className="mt-1 text-sm text-slate">{caption}</span>
       </div>
     </div>
@@ -170,7 +171,7 @@ export function MetricCard({
     <div className="flex min-h-[112px] gap-3.5 border border-line bg-white px-4 py-4 transition-colors duration-200 hover:border-[var(--color-line)]">
       <Icon className="mt-1 size-8 shrink-0 text-teal" strokeWidth={1.4} />
       <div className="min-w-0 flex-1">
-        <p className="text-[26px] leading-none font-normal tracking-tight text-navy tabular">{value}</p>
+        <p className="text-[26px] leading-none font-normal tracking-tight text-navy tabular"><CountUp value={value} /></p>
         <p className="mt-1.5 text-[13px] leading-snug text-graphite">{label}</p>
         {sublabel ? <p className="text-xs text-slate">{sublabel}</p> : null}
         <div className="mt-2 flex items-end justify-between gap-2">
@@ -216,7 +217,7 @@ export function TrendChart({ data, domain = [80, 100], label }: { data: { label:
             contentStyle={{ borderRadius: 0, border: "1px solid var(--color-line)", fontSize: 12, background: "var(--color-white)", color: "var(--color-graphite)" }}
             formatter={(v) => [`${Number(v).toFixed(1)}%`, label]}
           />
-          <Area type="linear" dataKey="value" stroke="var(--color-chart-2)" strokeWidth={2} fill={`url(#${id})`} dot={{ r: 4, fill: "var(--color-white)", stroke: "var(--color-chart-2)", strokeWidth: 2 }} isAnimationActive={false} />
+          <Area type="linear" dataKey="value" stroke="var(--color-chart-2)" strokeWidth={2} fill={`url(#${id})`} dot={{ r: 4, fill: "var(--color-white)", stroke: "var(--color-chart-2)", strokeWidth: 2 }} isAnimationActive="auto" animationDuration={1200} animationBegin={250} animationEasing="ease-out" />
           {last ? (
             <ReferenceDot x={last.label} y={last.value} r={0} label={{ value: `${Math.round(last.value)}%`, position: "top", fill: "var(--color-chart-2)", fontSize: 13, fontWeight: 500, offset: 12 }} />
           ) : null}
@@ -236,8 +237,8 @@ export function ReportChart({ data }: { data: { label: string; performance: numb
           <YAxis domain={[70, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--color-slate)" }} tickFormatter={(v: number) => `${v}%`} width={46} />
           <Tooltip contentStyle={{ borderRadius: 0, border: "1px solid var(--color-line)", fontSize: 12, background: "var(--color-white)", color: "var(--color-graphite)" }} formatter={(v) => `${Number(v).toFixed(1)}%`} />
           <Legend iconType="square" wrapperStyle={{ fontSize: 12 }} />
-          <Bar dataKey="performance" name="Average Performance" fill="var(--color-chart-4)" isAnimationActive={false} />
-          <Line dataKey="compliance" name="Compliance Adherence" stroke="var(--color-chart-2)" strokeWidth={2} dot={{ r: 3.5, fill: "var(--color-chart-2)" }} isAnimationActive={false} />
+          <Bar dataKey="performance" name="Average Performance" fill="var(--color-chart-4)" isAnimationActive="auto" animationDuration={1200} animationBegin={250} animationEasing="ease-out" />
+          <Line dataKey="compliance" name="Compliance Adherence" stroke="var(--color-chart-2)" strokeWidth={2} dot={{ r: 3.5, fill: "var(--color-chart-2)" }} isAnimationActive="auto" animationDuration={1200} animationBegin={250} animationEasing="ease-out" />
         </ComposedChart>
       </ResponsiveContainer>
     </div>
@@ -248,19 +249,19 @@ export function ReportChart({ data }: { data: { label: string; performance: numb
 
 export function BarList({ items, icon }: { items: { label: string; value: number; icon?: React.ReactNode }[]; icon?: React.ReactNode }) {
   return (
-    <ul className="flex flex-col gap-3.5">
-      {items.map((item) => (
-        <li key={item.label} className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_3rem] items-center gap-4 text-sm">
+    <Reveal as="ul" className="flex flex-col gap-3.5">
+      {items.map((item, i) => (
+        <li key={item.label} style={{ "--i": i } as React.CSSProperties} className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_3rem] items-center gap-4 text-sm">
           <span className="flex min-w-0 items-center gap-3 text-graphite">
             {item.icon ?? icon}
             <span className="truncate">{item.label}</span>
           </span>
           <span className="h-2 bg-line-soft" aria-hidden>
-            <span className="block h-full bg-teal transition-[width] duration-500" style={{ width: `${Math.max(0, Math.min(100, item.value))}%` }} />
+            <span className="grow-x block h-full bg-teal" style={{ width: `${Math.max(0, Math.min(100, item.value))}%` }} />
           </span>
-          <span className="text-right font-medium text-navy tabular">{Math.round(item.value)}%</span>
+          <span className="text-right font-medium text-navy tabular"><CountUp value={`${Math.round(item.value)}%`} /></span>
         </li>
       ))}
-    </ul>
+    </Reveal>
   );
 }

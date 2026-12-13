@@ -38,9 +38,12 @@ test("Documents and Compliance live in the intranet, not the Workspace sidebar",
   await page.goto("/explore");
   const intranet = page.getByRole("navigation", { name: "Explore", exact: true });
   for (const area of ["Documents", "Compliance"]) {
-    await intranet.getByRole("link", { name: area }).click();
+    await intranet.getByRole("button", { name: "Records" }).click();
+    await page.getByRole("menuitem", { name: area }).click();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(area);
-    await expect(intranet.getByRole("link", { name: area })).toHaveAttribute("aria-current", "page");
+    await intranet.getByRole("button", { name: "Records" }).click();
+    await expect(page.getByRole("menuitem", { name: area })).toHaveAttribute("aria-current", "page");
+    await page.keyboard.press("Escape");
   }
 });
 
@@ -58,7 +61,9 @@ test("Documents and Compliance are never public", async ({ page }) => {
     await expect(page).toHaveURL(/\/$/);
   }
   await page.goto("/explore");
-  await expect(page.getByRole("navigation", { name: "Explore", exact: true }).getByRole("link", { name: /^(Documents|Compliance)$/ })).toHaveCount(0);
+  const intranet = page.getByRole("navigation", { name: "Explore", exact: true });
+  await expect(intranet.getByRole("button", { name: "About" })).toBeVisible();
+  await expect(intranet.getByRole("button", { name: "Records" })).toHaveCount(0);
 });
 
 test("global search finds a policy and opens it", async ({ page }) => {

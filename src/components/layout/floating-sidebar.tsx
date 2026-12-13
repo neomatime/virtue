@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { useUiStore } from "@/stores/ui-store";
 import { canAccessSettings, isActivePath, PRIMARY_NAV, SECONDARY_NAV, type NavItem } from "./navigation";
 
-function NavLink({ item, layoutId, onNavigate, collapsed }: { item: NavItem; layoutId: string; onNavigate?: () => void; collapsed?: boolean }) {
+function NavLink({ item, layoutId, onNavigate, collapsed, order }: { item: NavItem; layoutId: string; onNavigate?: () => void; collapsed?: boolean; order: number }) {
   const pathname = usePathname();
   const active = isActivePath(pathname, item.href);
   const Icon = item.icon;
@@ -22,26 +22,29 @@ function NavLink({ item, layoutId, onNavigate, collapsed }: { item: NavItem; lay
       aria-current={active ? "page" : undefined}
       aria-label={collapsed ? (item.future ? `${item.label} (future)` : item.label) : undefined}
       className={cn(
-        "group relative flex h-12 items-center gap-3.5 text-[15px] transition-colors duration-150",
-        collapsed ? "justify-center px-0" : "px-4",
+        "group relative flex h-12 items-center gap-3.5 overflow-hidden px-3.5 text-[15px] transition-colors duration-150",
         active ? "font-medium text-teal-strong" : "text-navy hover:bg-offwhite",
       )}
     >
-      {active ? <motion.span layoutId={layoutId} className="absolute inset-0 border-l-[3px] border-teal bg-mist" transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }} /> : null}
+      {active ? <motion.span layoutId={layoutId} className="absolute inset-0 border-l-[3px] border-teal bg-mist" transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} /> : null}
       <Icon className={cn("relative size-[21px] shrink-0", active ? "text-teal-strong" : "text-ink")} strokeWidth={1.5} aria-hidden />
-      {collapsed ? null : (
-        <>
-          <span className="relative flex-1">{item.label}</span>
-          {item.future ? (
-            <Badge tone="teal" className="relative h-5 px-1.5 text-[11px] font-normal">
-              Future
-            </Badge>
-          ) : null}
-        </>
-      )}
+      <span className="rail-label relative flex flex-1 items-center gap-2" style={{ "--i": order } as React.CSSProperties}>
+        <span className="flex-1">{item.label}</span>
+        {item.future ? (
+          <Badge tone="teal" className="h-5 px-1.5 text-[11px] font-normal">
+            Future
+          </Badge>
+        ) : null}
+      </span>
     </Link>
   );
-  return <li>{collapsed ? <Tooltip content={item.future ? `${item.label} · Future` : item.label} side="right">{link}</Tooltip> : link}</li>;
+  return (
+    <li>
+      <Tooltip content={item.future ? `${item.label} · Future` : item.label} side="right" disabled={!collapsed}>
+        {link}
+      </Tooltip>
+    </li>
+  );
 }
 
 export function SidebarNav({ onNavigate, layoutId = "sidebar-active", collapsed }: { onNavigate?: () => void; layoutId?: string; collapsed?: boolean }) {
@@ -49,18 +52,18 @@ export function SidebarNav({ onNavigate, layoutId = "sidebar-active", collapsed 
   const secondaryNav = loading || !canAccessSettings(can) ? [] : SECONDARY_NAV;
 
   return (
-    <nav aria-label="Primary" className="flex flex-col">
+    <nav aria-label="Primary" className="flex flex-col" data-collapsed={collapsed ?? false}>
       <ul className="flex flex-col gap-1">
-        {PRIMARY_NAV.map((item) => (
-          <NavLink key={item.href} item={item} layoutId={layoutId} onNavigate={onNavigate} collapsed={collapsed} />
+        {PRIMARY_NAV.map((item, i) => (
+          <NavLink order={i} key={item.href} item={item} layoutId={layoutId} onNavigate={onNavigate} collapsed={collapsed} />
         ))}
       </ul>
       {secondaryNav.length ? (
         <>
           <div className={cn("my-4 h-px bg-line", collapsed ? "mx-2" : "mx-4")} />
           <ul>
-            {secondaryNav.map((item) => (
-              <NavLink key={item.href} item={item} layoutId={layoutId} onNavigate={onNavigate} collapsed={collapsed} />
+            {secondaryNav.map((item, i) => (
+              <NavLink order={PRIMARY_NAV.length + i} key={item.href} item={item} layoutId={layoutId} onNavigate={onNavigate} collapsed={collapsed} />
             ))}
           </ul>
         </>

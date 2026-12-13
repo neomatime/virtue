@@ -120,7 +120,7 @@ export function QualificationCard({ q }: { q: Qualification }) {
       </span>
     </>
   );
-  return q.href ? <Link href={q.href} className="flex h-full gap-3 border border-line p-3 transition-colors hover:border-teal hover:bg-mist-soft">{body}</Link> : <div className="flex h-full gap-3 border border-line p-3">{body}</div>;
+  return q.href ? <Link href={q.href} className="lift flex h-full gap-3 border border-line p-3 hover:border-teal hover:bg-mist-soft">{body}</Link> : <div className="flex h-full gap-3 border border-line p-3">{body}</div>;
 }
 
 export function WorkExperience({ records }: { records: EmploymentRecord[] }) {

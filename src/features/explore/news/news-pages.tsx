@@ -185,7 +185,7 @@ export function NewsDetail({ articleId }: { articleId: string }) {
             <Eyebrow>More {n.category.toLowerCase()}</Eyebrow>
             <ul className="mt-4 grid gap-6 md:grid-cols-3">
               {related.map((r) => (
-                <li key={r.id}><Link href={`/explore/news/${r.id}`} className="group block border border-line bg-white p-5 hover:border-steel"><p className="text-xs text-slate">{formatDate(r.publishedAt)}</p><p className="mt-2 text-lg text-navy group-hover:text-teal-strong">{r.title}</p></Link></li>
+                <li key={r.id}><Link href={`/explore/news/${r.id}`} className="lift group block border border-line bg-white p-5 hover:border-steel"><p className="text-xs text-slate">{formatDate(r.publishedAt)}</p><p className="mt-2 text-lg text-navy group-hover:text-teal-strong">{r.title}</p></Link></li>
               ))}
             </ul>
           </Container>

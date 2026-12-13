@@ -141,7 +141,7 @@ function AwardDialog({ award, onOpenChange }: { award?: Award; onOpenChange: (o:
 function AwardCard({ award: a, winner }: { award: Award; winner?: PeopleProfile }) {
   return (
     <li className="group h-full">
-      <Link href={`/explore/awards/${a.id}`} className="flex h-full flex-col border border-line bg-white transition-colors hover:border-steel">
+      <Link href={`/explore/awards/${a.id}`} className="lift flex h-full flex-col border border-line bg-white hover:border-steel">
         <ExploreImage image={a.image} className="aspect-[16/9] w-full" />
         <div className="flex flex-1 flex-col p-5">
           <div className="flex flex-wrap items-center gap-2"><StageBadge stage={a.stage} />{a.audience === "employees" ? <Badge tone="info"><Lock className="size-3" /> Employees only</Badge> : null}</div>

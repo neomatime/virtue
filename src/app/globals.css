@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./motion.css";
 
 /* VIRTUE design tokens ------------------------------------------------ */
 @theme {
@@ -103,30 +104,18 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
+    transition-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
-
-/* Overlay motion (Radix data-state driven). Durations follow the motion spec. */
-@keyframes l1-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes l1-fade-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes l1-pop-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 6px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
-@keyframes l1-pop-out { from { opacity: 1; transform: translate(-50%, -50%); } to { opacity: 0; transform: translate(-50%, calc(-50% + 4px)); } }
-@keyframes l1-drop-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes l1-slide-in { from { opacity: 0.4; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes l1-slide-in-left { from { opacity: 0.4; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
-
-.l1-overlay[data-state="open"] { animation: l1-fade-in 200ms var(--ease-out-soft); }
-.l1-overlay[data-state="closed"] { animation: l1-fade-out 160ms ease-in; }
-.l1-dialog[data-state="open"] { animation: l1-pop-in 200ms var(--ease-out-soft); }
-.l1-dialog[data-state="closed"] { animation: l1-pop-out 160ms ease-in; }
-.l1-menu[data-state="open"] { animation: l1-drop-in 140ms var(--ease-out-soft); }
-.l1-menu[data-state="closed"] { animation: l1-fade-out 120ms ease-in; }
-.l1-sheet-right[data-state="open"] { animation: l1-slide-in 220ms var(--ease-out-soft); }
-.l1-sheet-left[data-state="open"] { animation: l1-slide-in-left 220ms var(--ease-out-soft); }
-.l1-sheet-right[data-state="closed"], .l1-sheet-left[data-state="closed"] { animation: l1-fade-out 160ms ease-in; }
 
 /* Scrollbars are hidden across the whole UI. Content still scrolls (wheel, touch, keyboard). */
 * {

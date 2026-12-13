@@ -2,7 +2,7 @@
 
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore, ViewTransition } from "react";
 import { SheetContent } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/display";
 import { cn } from "@/lib/utils";
@@ -58,6 +58,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const hydrated = useSessionHydrated();
   const userId = useSessionStore((s) => s.userId);
   const router = useRouter();
+  const pathname = usePathname();
   const collapsed = useUiStore((s) => s.sidebarCollapsed);
 
   useEffect(() => {
@@ -71,13 +72,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <AppHeader />
       <MobileNavigation />
       <div className="flex gap-6 px-3 pt-4 sm:px-5 lg:pt-5 lg:pr-4">
-        <aside className={cn("hidden shrink-0 transition-[width] duration-200 ease-out motion-reduce:transition-none lg:block", collapsed ? "w-[68px]" : "w-[212px]")}>
+        <aside style={{ viewTransitionName: "app-aside" }} className={cn("hidden shrink-0 transition-[width] duration-700 ease-cinema lg:block", collapsed ? "w-[68px]" : "w-[212px]")}>
           <div className="sticky top-[100px]">
             <FloatingSidebar />
           </div>
         </aside>
         <main id="main-content" className="min-w-0 flex-1 pb-16" tabIndex={-1}>
-          {children}
+          <ViewTransition key={pathname} enter="page-arrive" exit="page-leave" default="none">
+            <div className="page-enter">{children}</div>
+          </ViewTransition>
         </main>
       </div>
     </div>

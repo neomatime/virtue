@@ -136,7 +136,7 @@ function AppSwitcher() {
         <p className="mt-1 text-xs text-slate">Direct app launching arrives with Microsoft 365 integration. For now, open each product&apos;s learning course.</p>
         <div className="mt-4 grid grid-cols-2 gap-2">
           {SUITE.map((app) => (
-            <Link key={app.name} href={`/learning/library/${app.course}`} className="border border-line p-3 transition-colors hover:border-teal hover:bg-mist-soft">
+            <Link key={app.name} href={`/learning/library/${app.course}`} className="lift border border-line p-3 hover:border-teal hover:bg-mist-soft">
               <span className="block text-sm font-medium text-navy">{app.name}</span>
               <span className="block text-xs text-slate">{app.description}</span>
             </Link>
@@ -150,7 +150,7 @@ function AppSwitcher() {
 export function AppHeader() {
   const setMobileNavOpen = useUiStore((s) => s.setMobileNavOpen);
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white">
+    <header style={{ viewTransitionName: "app-header" }} className="sticky top-0 z-40 border-b border-line bg-white">
       <div className="flex h-[72px] items-center gap-3 px-4 md:h-20 md:px-8 lg:px-11">
         <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open navigation" onClick={() => setMobileNavOpen(true)}>
           <Menu className="size-5" />

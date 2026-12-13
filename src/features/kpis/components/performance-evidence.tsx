@@ -89,7 +89,7 @@ export function PerformanceEvidence({ agreementId }: { agreementId: string }) {
 
   return (
     <div className="space-y-5">
-      <QueryBoundary queries={[agreements, users, work, reviews]} skeleton={<div className="space-y-5"><Skeleton className="h-[180px]" /><Skeleton className="h-[400px]" /></div>}>
+      <QueryBoundary contentClassName="space-y-5" queries={[agreements, users, work, reviews]} skeleton={<div className="space-y-5"><Skeleton className="h-[180px]" /><Skeleton className="h-[400px]" /></div>}>
         {() => {
           const a = agreements.data!.find((x) => x.id === agreementId);
           if (!a) return <div className="border border-line bg-white"><EmptyState title="Agreement not found" action={<Button onClick={() => router.push("/kpis")}>Back to KPIs</Button>} /></div>;

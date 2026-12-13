@@ -113,11 +113,14 @@ export function QueryBoundary({
   skeleton,
   children,
   className,
+  contentClassName,
 }: {
   queries: AnyQuery[];
   skeleton?: React.ReactNode;
   children: () => React.ReactNode;
   className?: string;
+  /** Spacing for content that returns several siblings. */
+  contentClassName?: string;
 }) {
   const failed = queries.find((q) => q.isError);
   if (failed) {
@@ -130,5 +133,5 @@ export function QueryBoundary({
     );
   }
   if (queries.some((q) => q.isPending)) return <>{skeleton ?? <ListSkeleton className={cn("p-5", className)} />}</>;
-  return <>{children()}</>;
+  return <div className={cn("content-arrive", contentClassName)}>{children()}</div>;
 }

@@ -383,7 +383,7 @@ export function DocumentsExplorer({ folderId = null }: { folderId?: ID | null })
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
               {subfolders.map((folder) => (
                 <li key={folder.id} className="group relative">
-                  <Link href={`/explore/documents/${folder.id}`} className="flex h-[76px] items-center gap-4 border border-line bg-white px-5 transition-colors duration-200 hover:border-teal hover:bg-mist-soft">
+                  <Link href={`/explore/documents/${folder.id}`} className="lift flex h-[76px] items-center gap-4 border border-line bg-white px-5 hover:border-teal hover:bg-mist-soft">
                     <FolderIcon className="size-9 shrink-0 text-teal-strong" strokeWidth={1.2} aria-hidden />
                     <span className="min-w-0">
                       <span className="block truncate text-[15px] text-navy">{folder.name}</span>

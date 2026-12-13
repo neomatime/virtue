@@ -67,7 +67,7 @@ export function TaskPlanner() {
         <Button type="button" variant="secondary" className="h-12" onClick={() => setCreating(true)}>Detailed task</Button>
       </form>
 
-      <QueryBoundary queries={[items]} skeleton={<ListSkeleton rows={5} className="border border-line p-5" />}>
+      <QueryBoundary contentClassName="space-y-4" queries={[items]} skeleton={<ListSkeleton rows={5} className="border border-line p-5" />}>
         {() => {
           const all = items.data!;
           const range = viewRange(view);

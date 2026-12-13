@@ -58,7 +58,7 @@ export function RolePage({ roleId }: { roleId: string }) {
                   const h = who(r.holderId);
                   return (
                     <li key={r.id}>
-                      <Link href={rolePath(r.id)} className="group flex h-full flex-col justify-between gap-3 border border-line bg-white p-4 transition-colors hover:border-steel">
+                      <Link href={rolePath(r.id)} className="lift group flex h-full flex-col justify-between gap-3 border border-line bg-white p-4 hover:border-steel">
                         <span className="flex items-start justify-between gap-3 text-[15px] text-navy group-hover:text-teal-strong">{r.title}<ArrowRight className="mt-0.5 size-4 shrink-0 text-teal" aria-hidden /></span>
                         {h ? <span className="text-sm text-slate">{h.name}</span> : null}
                       </Link>
