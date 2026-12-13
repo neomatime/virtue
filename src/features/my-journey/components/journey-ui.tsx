@@ -79,7 +79,7 @@ export function ViewAll({ href, onClick, children = "View all" }: { href?: strin
 export function JourneyCard({ title, icon, action, children, className, id }: { title: string; icon?: LucideIcon; action?: React.ReactNode; children: React.ReactNode; className?: string; id?: string }) {
   const headingId = useId();
   return (
-    <section aria-labelledby={headingId} id={id} className={cn("flex flex-col border border-line bg-white p-5", className)}>
+    <section aria-labelledby={headingId} id={id} className={cn("flex min-w-0 flex-col border border-line bg-white p-5", className)}>
       <div className="mb-4 flex items-center gap-3">
         {icon ? <IconTile icon={icon} className="size-9" /> : null}
         <h2 id={headingId} className="flex-1 text-lg leading-tight font-medium text-navy">{title}</h2>

@@ -42,7 +42,7 @@ export function AccountMenu({ variant = "workspace" }: { variant?: Experience })
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="flex items-center gap-2 pl-1 text-navy" aria-label="Open profile menu">
-        <span className={cn("inline-flex items-center justify-center rounded-full bg-navy font-medium text-white", variant === "explore" ? "size-10 text-sm" : "size-12 text-[15px]")}>{initials}</span>
+        <span className={cn("inline-flex items-center justify-center rounded-full bg-navy font-medium text-white", variant === "explore" ? "size-10 text-sm" : "size-10 text-sm sm:size-12 sm:text-[15px]")}>{initials}</span>
         <ChevronDown className="hidden size-5 sm:block" strokeWidth={1.6} />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-72">

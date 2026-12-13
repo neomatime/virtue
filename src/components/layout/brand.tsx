@@ -76,8 +76,8 @@ export function BrandLockup({ className, compact }: { className?: string; compac
       <ProductLogo className={compact ? "h-[24px]" : "h-[30px]"} />
       {!compact && (
         <>
-          <span aria-hidden className="hidden h-7 w-px bg-line sm:block" />
-          <span className="tracking-label hidden text-[11px] font-medium text-navy uppercase sm:block">{tagline}</span>
+          <span aria-hidden className="hidden h-7 w-px bg-line xl:block" />
+          <span className="tracking-label hidden text-[11px] font-medium whitespace-nowrap text-navy uppercase xl:block">{tagline}</span>
         </>
       )}
     </span>

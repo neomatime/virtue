@@ -37,13 +37,13 @@ function WorkspaceBrand() {
     return (
       <>
         <BrandLockup className="hidden md:flex" />
-        <BrandLockup compact className="md:hidden" />
+        <BrandLockup compact className="md:hidden [&>span:first-child]:h-4 sm:[&>span:first-child]:h-6" />
       </>
     );
   }
   return (
     <span className="flex items-center gap-4">
-      <OrgWordmark config={c} className="h-6 max-w-[180px]" />
+      <OrgWordmark config={c} className="h-6 max-w-[96px] sm:max-w-[180px]" />
       <span aria-hidden className="hidden h-7 w-px bg-line md:block" />
       <ProductLogo className="hidden h-[18px] md:inline-block" />
     </span>
@@ -151,17 +151,17 @@ export function AppHeader() {
   const setMobileNavOpen = useUiStore((s) => s.setMobileNavOpen);
   return (
     <header style={{ viewTransitionName: "app-header" }} className="sticky top-0 z-40 border-b border-line bg-white">
-      <div className="flex h-[72px] items-center gap-3 px-4 md:h-20 md:px-8 lg:px-11">
-        <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open navigation" onClick={() => setMobileNavOpen(true)}>
+      <div className="flex h-[72px] items-center gap-2 px-3 sm:gap-3 sm:px-4 md:h-20 md:px-6 lg:px-11">
+        <Button variant="ghost" size="icon" className="size-9 shrink-0 sm:size-10 lg:hidden" aria-label="Open navigation" onClick={() => setMobileNavOpen(true)}>
           <Menu className="size-5" />
         </Button>
         <Link href="/overview" aria-label="VIRTUE overview" className="shrink-0">
           <WorkspaceBrand />
         </Link>
-        <div className="flex flex-1 justify-end">
+        <div className="flex min-w-0 flex-1 justify-end">
           <GlobalSearch className="hidden w-full max-w-[500px] md:block" />
         </div>
-        <div className="flex items-center gap-1 md:ml-8">
+        <div className="flex shrink-0 items-center sm:gap-1 lg:ml-8 [&>button]:size-9 sm:[&>button]:size-10">
           <ThemeToggle />
           <Notifications />
           <HelpButton />
