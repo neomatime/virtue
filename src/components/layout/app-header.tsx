@@ -161,7 +161,7 @@ export function AppHeader() {
         <div className="flex min-w-0 flex-1 justify-end">
           <GlobalSearch className="hidden w-full max-w-[500px] md:block" />
         </div>
-        <div className="flex shrink-0 items-center sm:gap-1 lg:ml-8 [&>button]:size-9 sm:[&>button]:size-10">
+        <div className="flex shrink-0 items-center sm:gap-1 lg:ml-8 [&>button:not([aria-haspopup=menu])]:size-9 sm:[&>button:not([aria-haspopup=menu])]:size-10">
           <ThemeToggle />
           <Notifications />
           <HelpButton />
