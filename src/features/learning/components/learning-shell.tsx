@@ -38,7 +38,7 @@ export function LearningShell({ title, description, children, actions, showShort
           ))}
         </nav>
       ) : null}
-      <div className="flex flex-col gap-3 border-b border-line md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-x-3 border-b border-line sm:[&>div]:ml-auto">
         <AnimatedTabs label="Learning sections" items={LEARNING_TABS} />
         {actions ? <div className="flex flex-wrap gap-3 pb-3">{actions}</div> : null}
       </div>

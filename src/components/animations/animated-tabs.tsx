@@ -41,7 +41,7 @@ export function AnimatedTabs({
   };
 
   return (
-    <nav aria-label={label} className={cn("-mb-px overflow-x-auto", className)}>
+    <nav aria-label={label} className={cn("-mb-px max-w-full overflow-x-auto", className)}>
       <ul className="flex min-w-max items-end gap-1" role={onChange ? "tablist" : undefined}>
         {items.map((item) => {
           const selected = isActive(item);

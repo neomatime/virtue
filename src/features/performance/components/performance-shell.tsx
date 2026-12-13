@@ -52,7 +52,7 @@ export function PerformanceShell({ children, description, ownFilters }: { childr
   return (
     <div className="space-y-5">
       <PageHero title="Performance" description={description ?? "Track progress, measure impact and see how we are performing across learning, compliance and enablement."} />
-      <div className="flex flex-col gap-3 border-b border-line xl:flex-row xl:items-end xl:justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-x-3 border-b border-line sm:[&>div]:ml-auto">
         <AnimatedTabs label="Performance sections" items={PERFORMANCE_TABS} />
         {ownFilters ? null : <div className="flex flex-wrap gap-3 pb-3">
           <div className="relative">

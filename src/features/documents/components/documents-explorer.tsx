@@ -344,7 +344,7 @@ export function DocumentsExplorer({ folderId = null }: { folderId?: ID | null })
         </p>
       ) : null}
 
-      <div className="flex flex-col gap-3 border-b border-line md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-x-3 border-b border-line sm:[&>div]:ml-auto">
         <AnimatedTabs
           label="Document views"
           items={tabs}

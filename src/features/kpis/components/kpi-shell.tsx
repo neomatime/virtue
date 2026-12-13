@@ -31,7 +31,7 @@ export function KpiShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="space-y-5">
       <PageHero title="KPIs" description="Digital KPI agreements: agree objectives, sign off, track progress and complete reviews in one traceable record." />
-      <div className="flex flex-col gap-3 border-b border-line md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-x-3 border-b border-line sm:[&>div]:ml-auto">
         <AnimatedTabs label="KPI sections" items={KPI_TABS} />
         {can("kpi.manage-team") ? (
           <div className="pb-3">

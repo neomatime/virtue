@@ -23,7 +23,7 @@ export function ComplianceShell({ children, actions }: { children: React.ReactNo
   return (
     <div className="space-y-5">
       <PageHero title="Compliance" description="Manage obligations, policies, controls and risk to ensure we operate responsibly and meet all regulatory requirements." />
-      <div className="flex flex-col gap-3 border-b border-line md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-x-3 border-b border-line sm:[&>div]:ml-auto">
         <AnimatedTabs label="Compliance sections" items={COMPLIANCE_TABS} />
         <div className="flex flex-wrap gap-3 pb-3">
           {actions}

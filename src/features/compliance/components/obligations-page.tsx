@@ -172,7 +172,7 @@ export function ObligationsPage() {
         }}
       </QueryBoundary>
 
-      <div className="flex flex-col gap-3 border-b border-line lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-x-3 border-b border-line sm:[&>div]:ml-auto">
         {manage ? (
           <AnimatedTabs label="Obligation scope" items={[{ label: "My Obligations", value: "mine" }, { label: "All Employees", value: "all" }]} active={scope} onChange={(v) => setScope(v as "mine" | "all")} />
         ) : (

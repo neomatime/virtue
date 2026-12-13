@@ -89,7 +89,7 @@ export function TaskPlanner() {
                   <Button size="sm" variant="secondary" pending={carry.isPending} onClick={() => carry.mutate(overdue.map((t) => t.id))}>Carry forward to today</Button>
                 </div>
               ) : null}
-              <div className="flex flex-col gap-3 border-b border-line sm:flex-row sm:items-end sm:justify-between">
+              <div className="flex flex-wrap items-end justify-between gap-x-3 border-b border-line sm:[&>div]:ml-auto">
                 <AnimatedTabs
                   label="Planner view"
                   items={[
