@@ -216,7 +216,7 @@ function QuickLinks() {
           <DialogBody>
             <dl className="divide-y divide-line text-sm">
               {[
-                ["LOGIC ONE platform", "IT Service Desk · ext. 2100"],
+                ["VIRTUE platform", "IT Service Desk · ext. 2100"],
                 ["Policies & declarations", "Compliance Office · ext. 2140"],
                 ["Learning & development", "People Team · ext. 2160"],
                 ["Report a safety or ethics concern", "Use Compliance > Incidents"],
@@ -244,8 +244,8 @@ export function OverviewDashboard() {
         title={`${greeting()}, ${user?.firstName ?? "there"}.`}
         description={
           <>
-            Welcome to LOGIC ONE, HIMARK&apos;s knowledge, learning and
-            <br className="hidden md:block" /> compliance platform.
+            Welcome to VIRTUE, HIMARK&apos;s platform for knowledge,
+            <br className="hidden md:block" /> learning and organisational excellence.
           </>
         }
       />

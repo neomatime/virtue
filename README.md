@@ -1,4 +1,4 @@
-# LOGIC ONE
+# VIRTUE
 
 HIMARK's knowledge, learning, compliance and performance platform — **frontend prototype**.
 

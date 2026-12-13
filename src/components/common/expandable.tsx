@@ -53,7 +53,7 @@ export function useExpandable<T extends HTMLElement = HTMLDivElement>({ mode = "
       return;
     }
     if (mode === "screen" && el.requestFullscreen && document.fullscreenEnabled) {
-      // Some embedded browsers (e.g. apps hosting LOGIC ONE in a frame) never settle the request,
+      // Some embedded browsers (e.g. apps hosting VIRTUE in a frame) never settle the request,
       // so fall back if full screen has not started within a second.
       const started = await Promise.race([
         el.requestFullscreen().then(() => true, () => false),

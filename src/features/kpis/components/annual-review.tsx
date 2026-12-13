@@ -139,7 +139,7 @@ export function AnnualReviewPanel({ agreement, review, isEmployee, users }: { ag
             <FormField label="Employee comments (your statement)" htmlFor="ar-comments">
               <Textarea id="ar-comments" rows={5} value={comments} onChange={(e) => setComments(e.target.value)} disabled={!isEmployee || !draft} />
             </FormField>
-            <FormField label="Omitted evidence or context (your statement)" htmlFor="ar-omitted" hint="Point out anything the draft missed, such as leave, outages or work done outside LOGIC ONE.">
+            <FormField label="Omitted evidence or context (your statement)" htmlFor="ar-omitted" hint="Point out anything the draft missed, such as leave, outages or work done outside VIRTUE.">
               <Textarea id="ar-omitted" rows={5} value={omitted} onChange={(e) => setOmitted(e.target.value)} disabled={!isEmployee || !draft} />
             </FormField>
           </div>

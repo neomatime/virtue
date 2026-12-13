@@ -157,7 +157,7 @@ export function RingProgress({ percent, label, size = 120 }: { percent: number; 
   );
 }
 
-const DONUT_COLOURS = ["#0b6e66", "#14a397", "#5fd0c4", "#a8e6df", "#cfd6dc"];
+const DONUT_COLOURS = ["var(--color-chart-1)", "var(--color-chart-2)", "var(--color-chart-3)", "var(--color-chart-4)", "var(--color-chart-5)"];
 
 /** Category donut with a legend; the legend carries the numbers, so the chart is decorative. */
 export function Donut({ segments, total }: { segments: { label: string; count: number; percent: number }[]; total: number }) {

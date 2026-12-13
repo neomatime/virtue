@@ -1,7 +1,7 @@
 /** Default dark-mode page background (matches `.dark { --color-white }` in globals.css). */
-export const DEFAULT_DARK_BACKGROUND = "#0e1620";
+export const DEFAULT_DARK_BACKGROUND = "#0b2742";
 /** Secondary text colour in dark mode; it must stay readable on the chosen background. */
-const DARK_MODE_SECONDARY_TEXT = "#9ba7b4";
+const DARK_MODE_SECONDARY_TEXT = "#b7d0e3";
 export const MIN_DARK_CONTRAST = 4.5;
 
 export const isHex = (v: string | null | undefined): v is string => !!v && /^#[0-9a-f]{6}$/i.test(v);
@@ -22,7 +22,7 @@ export function contrast(a: string, b: string) {
 /** Why a dark-mode background can't be used, or null when it can. */
 export function darkBackgroundProblem(hex: string | null | undefined): string | null {
   if (!hex) return null;
-  if (!isHex(hex)) return "Enter a colour as a hex code, e.g. #0e1620.";
+  if (!isHex(hex)) return "Enter a colour as a hex code, e.g. #0b2742.";
   if (contrast(hex, DARK_MODE_SECONDARY_TEXT) < MIN_DARK_CONTRAST) return "This colour is too light for dark mode: text would be hard to read. Choose a darker shade.";
   return null;
 }

@@ -6,13 +6,13 @@ import { useExploreConfig } from "@/features/explore/hooks";
 import { cn } from "@/lib/utils";
 import type { HeroFocus } from "@/types/explore";
 
-export const DEFAULT_HERO_SRC = "/images/brand/logic-one-hero-background.png";
+export const DEFAULT_HERO_SRC = "/images/brand/virtue-background.webp";
 
 const FOCUS: Record<HeroFocus, string> = { left: "object-left", center: "object-center", right: "object-right" };
 
 /**
  * The organisation's hero artwork, shared by every page header, the sign-in page and the Explore overview.
- * Uses the uploaded image from Settings → Branding when there is one, otherwise the LOGIC ONE default.
+ * Uses the uploaded image from Settings → Branding when there is one, otherwise the VIRTUE default.
  * `signIn` prefers the separate sign-in artwork when one is set.
  * Nothing renders until the configuration is known, so a client's own artwork never flashes the default first.
  */

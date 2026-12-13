@@ -137,7 +137,7 @@ export function createPdf(title: string, blocks: PdfBlock[]): Uint8Array {
   objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
   objects[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
   objects[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
-  objects[5] = `<< /Title (${escape(clean(title))}) /Producer (LOGIC ONE demo converter) >>`;
+  objects[5] = `<< /Title (${escape(clean(title))}) /Producer (VIRTUE demo converter) >>`;
   let next = 6;
   pages.forEach((content, i) => {
     const footer = `BT /F1 8 Tf ${MARGIN} 30 Td (${escape(clean(`${title} - page ${i + 1} of ${pages.length}`))}) Tj ET`;

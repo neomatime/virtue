@@ -54,7 +54,7 @@ export function ProgressRing({
 
 /* Segment donut ---------------------------------------------------------- */
 
-const SEGMENT_COLOURS = ["#00756f", "#00a7a0", "#2fc3d5", "#8fdcd6", "#c9ecea", "var(--color-line)"];
+const SEGMENT_COLOURS = ["var(--color-chart-1)", "var(--color-chart-2)", "var(--color-chart-3)", "var(--color-chart-4)", "var(--color-chart-5)", "var(--color-line-soft)"];
 
 export function SegmentDonut({
   segments,
@@ -167,7 +167,7 @@ export function MetricCard({
 }) {
   const positive = delta !== undefined && (invertDelta ? delta <= 0 : delta >= 0);
   return (
-    <div className="flex min-h-[112px] gap-3.5 border border-line bg-white px-4 py-4 transition-colors duration-200 hover:border-[#d5dbe0]">
+    <div className="flex min-h-[112px] gap-3.5 border border-line bg-white px-4 py-4 transition-colors duration-200 hover:border-[var(--color-line)]">
       <Icon className="mt-1 size-8 shrink-0 text-teal" strokeWidth={1.4} />
       <div className="min-w-0 flex-1">
         <p className="text-[26px] leading-none font-normal tracking-tight text-navy tabular">{value}</p>
@@ -204,21 +204,21 @@ export function TrendChart({ data, domain = [80, 100], label }: { data: { label:
         <AreaChart data={data} margin={{ top: 28, right: 18, bottom: 0, left: -12 }}>
           <defs>
             <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#00a7a0" stopOpacity={0.28} />
-              <stop offset="1" stopColor="#00a7a0" stopOpacity={0.02} />
+              <stop offset="0" stopColor="var(--color-chart-2)" stopOpacity={0.28} />
+              <stop offset="1" stopColor="var(--color-chart-2)" stopOpacity={0.02} />
             </linearGradient>
           </defs>
           <CartesianGrid vertical={false} stroke="var(--color-line-soft)" />
           <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: "var(--color-line)" }} tick={{ fontSize: 12, fill: "var(--color-graphite)" }} />
           <YAxis domain={domain} tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "var(--color-slate)" }} tickFormatter={(v: number) => `${v}%`} width={48} />
           <Tooltip
-            cursor={{ stroke: "#d9f4f2" }}
+            cursor={{ stroke: "var(--color-mist)" }}
             contentStyle={{ borderRadius: 0, border: "1px solid var(--color-line)", fontSize: 12, background: "var(--color-white)", color: "var(--color-graphite)" }}
             formatter={(v) => [`${Number(v).toFixed(1)}%`, label]}
           />
-          <Area type="linear" dataKey="value" stroke="#00756f" strokeWidth={2} fill={`url(#${id})`} dot={{ r: 4, fill: "var(--color-white)", stroke: "#00756f", strokeWidth: 2 }} isAnimationActive={false} />
+          <Area type="linear" dataKey="value" stroke="var(--color-chart-2)" strokeWidth={2} fill={`url(#${id})`} dot={{ r: 4, fill: "var(--color-white)", stroke: "var(--color-chart-2)", strokeWidth: 2 }} isAnimationActive={false} />
           {last ? (
-            <ReferenceDot x={last.label} y={last.value} r={0} label={{ value: `${Math.round(last.value)}%`, position: "top", fill: "#00756f", fontSize: 13, fontWeight: 500, offset: 12 }} />
+            <ReferenceDot x={last.label} y={last.value} r={0} label={{ value: `${Math.round(last.value)}%`, position: "top", fill: "var(--color-chart-2)", fontSize: 13, fontWeight: 500, offset: 12 }} />
           ) : null}
         </AreaChart>
       </ResponsiveContainer>
@@ -236,8 +236,8 @@ export function ReportChart({ data }: { data: { label: string; performance: numb
           <YAxis domain={[70, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--color-slate)" }} tickFormatter={(v: number) => `${v}%`} width={46} />
           <Tooltip contentStyle={{ borderRadius: 0, border: "1px solid var(--color-line)", fontSize: 12, background: "var(--color-white)", color: "var(--color-graphite)" }} formatter={(v) => `${Number(v).toFixed(1)}%`} />
           <Legend iconType="square" wrapperStyle={{ fontSize: 12 }} />
-          <Bar dataKey="performance" name="Average Performance" fill="#8fdcd6" isAnimationActive={false} />
-          <Line dataKey="compliance" name="Compliance Adherence" stroke="#00756f" strokeWidth={2} dot={{ r: 3.5, fill: "#00756f" }} isAnimationActive={false} />
+          <Bar dataKey="performance" name="Average Performance" fill="var(--color-chart-4)" isAnimationActive={false} />
+          <Line dataKey="compliance" name="Compliance Adherence" stroke="var(--color-chart-2)" strokeWidth={2} dot={{ r: 3.5, fill: "var(--color-chart-2)" }} isAnimationActive={false} />
         </ComposedChart>
       </ResponsiveContainer>
     </div>

@@ -6,10 +6,10 @@ import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "LOGIC ONE · Knowledge & Compliance", template: "%s · LOGIC ONE" },
-  description: "HIMARK's knowledge, learning, compliance and performance platform (frontend prototype).",
+  title: { default: "VIRTUE · Excellence starts within", template: "%s · VIRTUE" },
+  description: "HIMARK's platform for knowledge, learning and organisational excellence (frontend prototype).",
   icons: {
-    icon: "/assets/logo/logic-one-favicon.png",
+    icon: { url: "/images/brand/virtue-icon.svg", type: "image/svg+xml" },
   },
 };
 

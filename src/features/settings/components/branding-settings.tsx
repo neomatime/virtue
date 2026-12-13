@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { QueryBoundary, TableSkeleton } from "@/components/common/states";
 import { OrgMark, OrgWordmark } from "@/components/explore/explore-layout";
-import { DEFAULT_PRODUCT_NAME, DEFAULT_PRODUCT_TAGLINE, LogicOneLogo } from "@/components/layout/brand";
+import { DEFAULT_PRODUCT_NAME, DEFAULT_PRODUCT_TAGLINE, ProductLogo } from "@/components/layout/brand";
 import { HeroBackground } from "@/components/layout/hero-background";
 import { FormField, Input, Select } from "@/components/ui/form-controls";
 import { Button } from "@/components/ui/button";
@@ -37,8 +37,8 @@ function LogoSlot({ config, slot, canEdit, save, saving }: { config: Organisatio
   const uploaded = !!config.logo.uploads?.[slot.key];
   const isMark = slot.key === "markBlobId";
   const preview = (dark: boolean) => (
-    <div className={cn("flex h-24 items-center justify-center border border-line px-4", dark ? "bg-[#0f1c2e]" : "bg-white")}>
-      {isMark ? <OrgMark config={config} inverse={dark} className={cn("size-12", dark ? "text-white" : "text-[#0f1c2e]")} /> : <OrgWordmark config={config} inverse={dark} className="h-5" />}
+    <div className={cn("flex h-24 items-center justify-center border border-line px-4", dark ? "bg-[#0b2742]" : "bg-white")}>
+      {isMark ? <OrgMark config={config} inverse={dark} className={cn("size-12", dark ? "text-white" : "text-[#0b2742]")} /> : <OrgWordmark config={config} inverse={dark} className="h-5" />}
     </div>
   );
   return (
@@ -128,7 +128,7 @@ function HeroPanel({ config, canEdit }: { config: OrganisationConfig; canEdit: b
               <option value="right">Right side</option>
             </Select>
           </label>
-        ) : <span className="text-xs text-slate">Using the default LOGIC ONE artwork</span>}
+        ) : <span className="text-xs text-slate">Using the default VIRTUE artwork</span>}
       </div>
       <p className="mt-4 border-t border-line pt-4 text-xs text-slate">Use a wide landscape PNG, JPEG or WebP (about 2400 × 1000 pixels, up to 5 MB). Keep the main subject on the right: text sits on the left. In dark mode the image is dimmed automatically. Images are stored in this browser for the demo.</p>
     </SettingsPanel>
@@ -171,7 +171,7 @@ function ProductPanel({ config, canEdit }: { config: OrganisationConfig; canEdit
   const reset = useAppMutation({
     mutationFn: () => repositories.explore.updateConfig({ product: {} }),
     invalidate: ["explore"],
-    success: "LOGIC ONE branding restored",
+    success: "VIRTUE branding restored",
     onSuccess: () => {
       setName("");
       setTagline("");
@@ -190,17 +190,17 @@ function ProductPanel({ config, canEdit }: { config: OrganisationConfig; canEdit
       title="Product logo & name"
       description="Rebrand the product itself: the logo in the Workspace header, on the sign-in page and in the Explore footer, and the line beside it."
       icon={Sparkles}
-      action={customised ? <Button size="sm" variant="ghost" disabled={!canEdit} pending={reset.isPending} onClick={() => reset.mutate()}><RotateCcw /> Restore LOGIC ONE</Button> : null}
+      action={customised ? <Button size="sm" variant="ghost" disabled={!canEdit} pending={reset.isPending} onClick={() => reset.mutate()}><RotateCcw /> Restore VIRTUE</Button> : null}
     >
       {/* Previews use fixed colours so they show both surfaces whatever the current theme. */}
       <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
         <div className="bg-white">
-          <p className="px-3 pt-2 text-[11px] text-[#5b6b7d]">Light background</p>
-          <div className="flex h-24 items-center justify-center px-4"><LogicOneLogo className="h-8" /></div>
+          <p className="px-3 pt-2 text-[11px] text-[#3e4b59]">Light background</p>
+          <div className="flex h-24 items-center justify-center px-4"><ProductLogo className="h-8" /></div>
         </div>
         <div className="dark" style={{ background: config.darkBackground ?? DEFAULT_DARK_BACKGROUND }}>
-          <p className="px-3 pt-2 text-[11px] text-[#c7d0db]">Dark background</p>
-          <div className="flex h-24 items-center justify-center px-4"><LogicOneLogo className="h-8" /></div>
+          <p className="px-3 pt-2 text-[11px] text-[#b7d0e3]">Dark background</p>
+          <div className="flex h-24 items-center justify-center px-4"><ProductLogo className="h-8" /></div>
         </div>
       </div>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -250,13 +250,13 @@ function DarkModePanel({ config, canEdit }: { config: OrganisationConfig; canEdi
   return (
     <SettingsPanel
       title="Dark mode background"
-      description="The page colour people see in dark mode. Panels and borders are shaded from it automatically. Leave the default to keep the LOGIC ONE dark navy."
+      description="The page colour people see in dark mode. Panels and borders are shaded from it automatically. Leave the default to keep the VIRTUE dark navy."
       icon={Moon}
       action={saved ? <Button size="sm" variant="ghost" disabled={!canEdit} pending={save.isPending} onClick={() => { setValue(DEFAULT_DARK_BACKGROUND); save.mutate(null); }}><RotateCcw /> Restore default</Button> : null}
     >
       <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <div className="space-y-3">
-          <FormField label="Background colour" htmlFor="dark-bg" error={problem ?? undefined} hint="A hex code, e.g. #0e1620">
+          <FormField label="Background colour" htmlFor="dark-bg" error={problem ?? undefined} hint="A hex code, e.g. #0b2742">
             <div className="flex items-center gap-2">
               <input type="color" aria-label="Pick the dark mode background colour" value={isHex(value) ? value : DEFAULT_DARK_BACKGROUND} disabled={!canEdit} onChange={(e) => setValue(e.target.value)} className="h-10 w-12 shrink-0 cursor-pointer border border-line bg-white p-1 disabled:cursor-not-allowed" />
               <Input id="dark-bg" value={value} maxLength={7} disabled={!canEdit} onChange={(e) => setValue(e.target.value.trim())} />
@@ -268,7 +268,7 @@ function DarkModePanel({ config, canEdit }: { config: OrganisationConfig; canEdi
         {/* A small dark-mode page, always shown dark whatever the current theme. */}
         <div className="dark border border-line" style={preview as React.CSSProperties} role="img" aria-label="Dark mode preview">
           <div className="bg-white p-4">
-            <div className="mb-3 flex items-center justify-between border-b border-line pb-3"><LogicOneLogo className="h-5" /><span className="text-[11px] text-slate">Dark mode</span></div>
+            <div className="mb-3 flex items-center justify-between border-b border-line pb-3"><ProductLogo className="h-5" /><span className="text-[11px] text-slate">Dark mode</span></div>
             <div className="border border-line bg-offwhite p-3">
               <p className="text-sm text-navy">Panel heading</p>
               <p className="text-xs text-slate">Secondary text stays readable on your colour.</p>
@@ -299,7 +299,7 @@ function SignInPanel({ config, canEdit }: { config: OrganisationConfig; canEdit:
         <HeroBackground signIn sizes="600px" priority={false} className="-z-10" defaultPosition="object-right" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-white via-white/80 to-transparent" />
         <div className="p-6">
-          <LogicOneLogo className="h-6" />
+          <ProductLogo className="h-6" />
           <span aria-hidden className="mt-4 mb-3 block h-1 w-12 bg-teal" />
           <p className="text-xl font-light text-navy">Sign in</p>
         </div>

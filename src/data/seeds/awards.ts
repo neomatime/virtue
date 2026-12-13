@@ -52,7 +52,7 @@ export function seedAwards(clock: SeedClock) {
     nomination("nom-3", "aw-delivery", "pp-thabo", "u-ruan", "Thabo built the VESPER integration that let phase 2 go live without a single day of downtime.", "approved", 18),
     nomination("nom-4", "aw-delivery", "pp-naledi", "u-palesa", "Naledi trains our field teams patiently and the improvements stick long after she leaves site.", "approved", 17),
     nomination("nom-5", "aw-delivery", "pp-ruan", "u-thabo", "Ruan's production reporting pipeline gave the client data they had never had before.", "pending", 3),
-    nomination("nom-6", "aw-innovation", "pp-anele", "u-megan", "Anele's usability studies reshaped the LOGIC ONE learning experience.", "pending", 2),
+    nomination("nom-6", "aw-innovation", "pp-anele", "u-megan", "Anele's usability studies reshaped the VIRTUE learning experience.", "pending", 2),
   ];
 
   const vote = (id: string, nomineeProfileId: string, voterUserId: string): AwardVote => ({ id, orgId: DEMO_ORG_ID, awardId: "aw-delivery", nomineeProfileId, voterUserId, ...stamp(clock, 5) });

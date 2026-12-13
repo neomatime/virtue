@@ -115,7 +115,7 @@ function HubEditor({ config, news, canEdit }: { config: OrganisationConfig; news
                   <FormField label="Name" htmlFor={`sys-name-${i}`}><Input id={`sys-name-${i}`} value={s.name} disabled={off} onChange={(e) => setSystem(i, { name: e.target.value })} /></FormField>
                   <FormField label="Short description" htmlFor={`sys-desc-${i}`}><Input id={`sys-desc-${i}`} value={s.description} disabled={off} onChange={(e) => setSystem(i, { description: e.target.value })} /></FormField>
                   <FormField label="Link (https://)" htmlFor={`sys-url-${i}`} hint="Empty = not connected yet"><Input id={`sys-url-${i}`} type="url" inputMode="url" placeholder="https://" value={s.url ?? ""} disabled={off} onChange={(e) => setSystem(i, { url: e.target.value.trim() || null })} /></FormField>
-                  <FormField label="Training page (optional)" htmlFor={`sys-learn-${i}`} hint="A LOGIC ONE page, e.g. /learning/library/c-hive"><Input id={`sys-learn-${i}`} value={s.learnHref ?? ""} disabled={off} onChange={(e) => setSystem(i, { learnHref: e.target.value.trim() || null })} /></FormField>
+                  <FormField label="Training page (optional)" htmlFor={`sys-learn-${i}`} hint="A VIRTUE page, e.g. /learning/library/c-hive"><Input id={`sys-learn-${i}`} value={s.learnHref ?? ""} disabled={off} onChange={(e) => setSystem(i, { learnHref: e.target.value.trim() || null })} /></FormField>
                   <FormField label="Icon" htmlFor={`sys-icon-${i}`}><Select id={`sys-icon-${i}`} value={s.icon} disabled={off} onChange={(e) => setSystem(i, { icon: e.target.value as SystemShortcut["icon"] })}>{HUB_ICON_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}</Select></FormField>
                 </div>
               </li>

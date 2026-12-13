@@ -9,12 +9,12 @@ export function hubProblems(hub: HubConfig | undefined, support: SupportContact[
     const name = s.name.trim() || `System ${i + 1}`;
     if (!s.name.trim()) out.push(`System ${i + 1} needs a name.`);
     if (s.url && !/^https:\/\/[^\s]+\.[^\s]+$/.test(s.url.trim())) out.push(`${name}: the link must start with https://.`);
-    if (s.learnHref && !/^\/(?!\/)/.test(s.learnHref)) out.push(`${name}: the training link must be a page in LOGIC ONE, starting with /.`);
+    if (s.learnHref && !/^\/(?!\/)/.test(s.learnHref)) out.push(`${name}: the training link must be a page in VIRTUE, starting with /.`);
   }
   for (const [i, r] of (hub?.resources ?? []).entries()) {
     const title = r.title.trim() || `Resource ${i + 1}`;
     if (!r.title.trim()) out.push(`Resource ${i + 1} needs a title.`);
-    if (r.href && !/^\/(?!\/)/.test(r.href.trim())) out.push(`${title}: the link must be a page in LOGIC ONE, starting with /.`);
+    if (r.href && !/^\/(?!\/)/.test(r.href.trim())) out.push(`${title}: the link must be a page in VIRTUE, starting with /.`);
   }
   for (const [i, c] of (support ?? []).entries()) {
     const label = c.label.trim() || `Support team ${i + 1}`;

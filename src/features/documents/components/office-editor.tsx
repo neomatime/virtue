@@ -280,7 +280,7 @@ export function OfficeEditorPage({ documentId }: { documentId: string }) {
   const doc = documents.data?.find((d) => d.id === documentId && !d.deletedAt);
   const version = doc ? latest(doc) : undefined;
   if (!doc || !version) return <EmptyState title="Document not found" description="It may have been moved to the Recycle Bin." action={<Button asChild variant="secondary"><Link href="/documents">Back to Documents</Link></Button>} />;
-  if (!officeKind(version.fileName)) return <EmptyState title="This file type can't be edited here" description="Word and Excel documents can be edited in LOGIC ONE." action={<Button asChild variant="secondary"><Link href="/documents">Back to Documents</Link></Button>} />;
+  if (!officeKind(version.fileName)) return <EmptyState title="This file type can't be edited here" description="Word and Excel documents can be edited in VIRTUE." action={<Button asChild variant="secondary"><Link href="/documents">Back to Documents</Link></Button>} />;
   if (!can("documents.manage")) return <EmptyState title="Editing needs document permissions" description="Ask a document administrator for access. You can still preview and download documents." action={<Button asChild variant="secondary"><Link href="/documents">Back to Documents</Link></Button>} />;
   return <EditorWorkspace key={`${doc.id}-${version.version}`} doc={doc} />;
 }

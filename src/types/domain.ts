@@ -1,5 +1,5 @@
 /**
- * LOGIC ONE domain model.
+ * VIRTUE domain model.
  *
  * These interfaces are the contract between the UI and the data layer. The mock
  * adapters implement them today; future API adapters must return the same shapes.

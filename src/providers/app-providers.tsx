@@ -12,6 +12,9 @@ import { setSessionActor } from "@/lib/repositories";
 import { useSessionStore } from "@/stores/session-store";
 import { useThemeStore } from "@/stores/theme-store";
 
+/** HIMARK Ocean Blue. The theme already sets it, with its own dark-mode value. */
+const DEFAULT_ACCENT = "#2f5d7c";
+
 function SessionBridge() {
   const userId = useSessionStore((s) => s.userId);
   useEffect(() => {
@@ -35,7 +38,7 @@ function BrandBridge() {
   const accent = userId ? org.data?.brandAccent : undefined;
   useEffect(() => {
     const root = document.documentElement;
-    if (accent && /^#[0-9a-f]{6}$/i.test(accent)) root.style.setProperty("--color-teal", accent);
+    if (accent && /^#[0-9a-f]{6}$/i.test(accent) && accent.toLowerCase() !== DEFAULT_ACCENT) root.style.setProperty("--color-teal", accent);
     else root.style.removeProperty("--color-teal");
   }, [accent]);
   return null;

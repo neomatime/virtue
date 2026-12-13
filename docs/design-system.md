@@ -5,20 +5,23 @@ a token swap on `<html class="dark">`.
 
 ## Colour
 
+HIMARK corporate palette (HIMARK Brand Identity System, December 2026, v0.1).
+
 | Token | Light | Use |
 |---|---|---|
-| `navy` | #0F1C2E | Primary text, primary buttons |
-| `ink` | #16263A | Icons, hover |
-| `slate` | #586474 | Secondary text |
-| `steel` | #8B96A3 | Placeholders, decorative only (not for small text) |
-| `offwhite` | #F7F8F5 | Subtle fills |
-| `teal` / `teal-strong` | #00A7A0 / #006B66 | Accent; `teal-strong` for text on mist (WCAG AA) |
-| `cyan` | #2FC3D5 | Secondary accent, notification dot |
-| `mist` | #D9F4F2 | Active states, selected backgrounds |
-| `line` | #E3E7EB | Borders |
-| `graphite` | #202B36 | Body text |
+| `navy` | #0B2742 (Deep Navy) | Headings, primary buttons |
+| `ink`, `graphite` | #0F1115 (Ink) | Body text, hover |
+| `slate` | #3E4B59 (Ocean Slate) | Secondary text |
+| `steel` | 70% tint of Ocean Slate | Placeholders, decorative only (not for small text) |
+| `offwhite` | #F7F6F3 (Off-White) | Subtle fills |
+| `teal` / `teal-strong` | #2F5D7C (Ocean Blue) | Accent (token names kept from the previous brand) |
+| `cyan` | #B7D0E3 (Pale Ocean) | Secondary accent |
+| `mist` | #EDF3F7 (Mist) | Active states, selected backgrounds |
+| `line` | #D5DCE0 (Line) | Borders |
 
-The organisation accent colour (Settings → Branding) overrides `--color-teal` at runtime.
+Dark mode uses Deep Navy as the field, with White and Pale Ocean for contrast. Charts use `--color-chart-1` to `5`.
+
+The organisation accent colour (Settings → Branding) overrides `--color-teal` at runtime, only when it differs from the default Ocean Blue.
 
 ## Shape, type and motion
 
@@ -40,5 +43,5 @@ The organisation accent colour (Settings → Branding) overrides `--color-teal` 
 * Layout — floating sidebar (collapsible icon rail), white header with search, theme toggle, notifications, help,
   apps and profile/role switcher; hero banner with the monolith artwork behind real HTML text.
 
-Native browser pickers and dropdowns are never shown: `Input type="date|time"` and `Select` render the LOGIC ONE
+Native browser pickers and dropdowns are never shown: `Input type="date|time"` and `Select` render the VIRTUE
 components while keeping a hidden native element so React Hook Form `register()` and controlled usage both work.

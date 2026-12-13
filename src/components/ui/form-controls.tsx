@@ -5,7 +5,7 @@ import { DateInput, Select, TimeInput } from "./pickers";
 const field =
   "w-full border border-line bg-white px-3 text-sm text-graphite placeholder:text-steel transition-colors duration-150 hover:border-steel focus-visible:border-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal/25 disabled:cursor-not-allowed disabled:bg-offwhite disabled:opacity-70 aria-[invalid=true]:border-danger-fg";
 
-/** Text input. `type="date"` and `type="time"` render the LOGIC ONE pickers instead of browser UI. */
+/** Text input. `type="date"` and `type="time"` render the VIRTUE pickers instead of browser UI. */
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(function Input({ className, type, ...props }, ref) {
   if (type === "date") return <DateInput ref={ref} className={className} {...props} />;
   if (type === "time") return <TimeInput ref={ref as unknown as React.Ref<HTMLSelectElement>} className={className} {...props} />;

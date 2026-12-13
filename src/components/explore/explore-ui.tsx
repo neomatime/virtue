@@ -42,7 +42,7 @@ export function ExploreImage({ image, className, priority }: { image: ImageRef; 
   if (image.kind === "brand") {
     return (
       <span className={cn("relative block overflow-hidden bg-offwhite", className)}>
-        <Image src="/images/brand/logic-one-hero-background.png" alt={image.alt} fill priority={priority} sizes="100vw" className="l1-hero-image object-cover object-right" />
+        <Image src="/images/brand/virtue-background.webp" alt={image.alt} fill priority={priority} sizes="100vw" className="l1-hero-image object-cover object-right" />
       </span>
     );
   }

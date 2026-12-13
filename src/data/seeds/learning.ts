@@ -73,12 +73,12 @@ export const COURSE_SPECS: CourseSpec[] = [
   },
   {
     id: "c-logic-one",
-    title: "LOGIC ONE Fundamentals",
+    title: "VIRTUE Fundamentals",
     collection: "products",
     level: "Foundation",
     summary: "An introduction to the platform, key features and ways of working.",
-    modules: ["Navigating LOGIC ONE", "Documents and Knowledge", "Learning, Compliance and Performance"],
-    tags: ["LOGIC ONE", "Platform"],
+    modules: ["Navigating VIRTUE", "Documents and Knowledge", "Learning, Compliance and Performance"],
+    tags: ["VIRTUE", "Platform"],
     questions: [
       { prompt: "Where do you acknowledge a newly assigned policy?", options: ["Compliance > Policies & Controls", "Documents > Recycle Bin", "Settings > Integrations", "Performance > Reports"], correctIndex: 0 },
       { prompt: "What happens when you delete a document?", options: ["It moves to the Recycle Bin and can be restored", "It is removed immediately and permanently", "It is emailed to its owner", "It becomes a template"], correctIndex: 0 },
@@ -165,7 +165,7 @@ export const COURSE_SPECS: CourseSpec[] = [
     modules: ["Protecting Information", "Passwords and MFA", "Phishing", "Handling Personal Data (POPIA)"],
     questions: [
       { prompt: "You receive an unexpected email asking you to reset your password via a link. What should you do?", options: ["Report it as suspected phishing", "Click the link quickly", "Forward it to colleagues", "Reply with your password"], correctIndex: 0 },
-      { prompt: "Which is the strongest protection for your LOGIC ONE account?", options: ["Multi-factor authentication", "A short password", "Sharing your login", "Writing your password down"], correctIndex: 0 },
+      { prompt: "Which is the strongest protection for your VIRTUE account?", options: ["Multi-factor authentication", "A short password", "Sharing your login", "Writing your password down"], correctIndex: 0 },
       { prompt: "Personal information of clients should be…", options: ["Processed only for its agreed purpose", "Shared freely internally", "Stored on personal devices", "Published for transparency"], correctIndex: 0 },
     ],
   },
@@ -185,7 +185,7 @@ function lessonContent(course: CourseSpec, moduleTitle: string, kind: "video" | 
     `${course.summary} This reading summarises what you need to know about ${moduleTitle.toLowerCase()}.`,
     `### Key points`,
     `- Understand the purpose of ${moduleTitle.toLowerCase()} and where it fits in day-to-day work.`,
-    `- Follow the approved HIMARK process and record decisions in the relevant LOGIC ONE module.`,
+    `- Follow the approved HIMARK process and record decisions in the relevant VIRTUE module.`,
     `- Escalate questions or exceptions to your manager or the content owner.`,
     `### Apply it`,
     `Identify one piece of current work where ${moduleTitle.toLowerCase()} applies and discuss it in your next team check-in.`,
@@ -235,7 +235,7 @@ function moduleQuestions(course: CourseSpec, m: number, all: CourseSpec[]): Omit
     },
     {
       prompt: `You hit a question or exception about ${moduleTitle.toLowerCase()}. What should you do?`,
-      options: ["Escalate it to your manager or the content owner", "Work around the approved process", "Ignore it until the next review", "Record it outside LOGIC ONE"],
+      options: ["Escalate it to your manager or the content owner", "Work around the approved process", "Ignore it until the next review", "Record it outside VIRTUE"],
       correctIndex: 0,
       explanation: "Questions and exceptions go to your manager or the content owner.",
     },
@@ -387,7 +387,7 @@ export function seedLearningRecords(clock: SeedClock, userIds: string[]) {
 
 export function seedTrainingSessions(clock: SeedClock): TrainingSession[] {
   const sessions: [string, string | undefined, number, number, number, string, string, TrainingSession["category"]][] = [
-    ["LOGIC ONE: Advanced Usage", "c-logic-one", 3, 10, 60, "Microsoft Teams", "Megan Fourie", "Learning"],
+    ["VIRTUE: Advanced Usage", "c-logic-one", 3, 10, 60, "Microsoft Teams", "Megan Fourie", "Learning"],
     ["VESPER: Operations & Field Workflows", "c-vesper", 5, 10, 60, "Johannesburg Office, Boardroom 2", "Palesa Mahlangu", "Learning"],
     ["Compliance Refresher", "c-governance", 7, 14, 60, "Microsoft Teams", "Ayesha Patel", "Compliance"],
     ["Cybersecurity Briefing", "c-cyber", 9, 11, 45, "Microsoft Teams", "Pieter van Wyk", "Compliance"],

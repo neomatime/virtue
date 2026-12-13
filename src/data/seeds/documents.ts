@@ -7,7 +7,7 @@ type FolderSpec = [id: string, name: string, parentId: string | null, team: stri
 const FOLDERS: FolderSpec[] = [
   ["f-policies", "Policies & SOPs", null, "Compliance", "Company-wide policies, standard operating procedures and related guidelines."],
   ["f-templates", "Templates", null, "People", "Approved templates for reports, reviews and client deliverables."],
-  ["f-training", "Training Material", null, "People", "Supporting material for LOGIC ONE learning programmes."],
+  ["f-training", "Training Material", null, "People", "Supporting material for VIRTUE learning programmes."],
   ["f-compliance", "Compliance", null, "Compliance", "Registers, assessments and regulatory evidence."],
   ["f-hr", "HR & People", null, "People", "People policies, forms and employee resources."],
   ["f-operations", "Operations", null, "Operations", "Operational procedures, field workflows and reporting."],
@@ -53,7 +53,7 @@ const DOCS: DocSpec[] = [
   ["Performance Review Template.xlsx", "f-templates", "Template", "People", 21, 188, { hour: 11 }],
   ["Client Status Report Template.docx", "f-templates", "Template", "Consulting", 44, 156],
   ["Project Charter Template.docx", "f-templates", "Template", "Operations", 52, 140, { shared: true }],
-  ["LOGIC ONE User Training.pptx", "f-training", "Training", "People", 18, 12902, { openedDaysAgo: 2, hour: 9 }],
+  ["VIRTUE User Training.pptx", "f-training", "Training", "People", 18, 12902, { openedDaysAgo: 2, hour: 9 }],
   ["UNISON Quick Reference.pdf", "f-training", "Training", "Consulting", 27, 1880],
   ["VESPER Field Workflow Guide.pdf", "f-training", "Training", "Operations", 33, 5240],
   ["Annual Declaration Form.docx", "f-compliance", "Form", "Compliance", 19, 232, { openedDaysAgo: 3, hour: 14 }],

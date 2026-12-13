@@ -1,5 +1,5 @@
 /**
- * Editing Word and Excel documents inside LOGIC ONE, and converting them to PDF.
+ * Editing Word and Excel documents inside VIRTUE, and converting them to PDF.
  *
  * Production (Microsoft 365, see docs/backend-integration.md):
  * - Files live in SharePoint document libraries. `openForEditing` returns the Word or Excel

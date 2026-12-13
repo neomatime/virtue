@@ -106,7 +106,7 @@ export function seedJourney(clock: SeedClock, users: User[], departments: Depart
   const PORTFOLIO: PortfolioSpec[] = [
     ["project", "VESPER phase 1 rollout", "Rolled VESPER out to three operations teams, from training to go-live.", "Delivery", -60, "Delivery lead", "Delivered two weeks early; phase 2 funded.", "hive", "https://hive.himark.example/projects/vesper"],
     ["project", "Digital shift-handover pilot", "Designed and piloted a digital handover checklist on two sites.", "Process improvement", -9, "Sponsor and designer", "Handover time fell from 40 to 26 minutes.", "self"],
-    ["project", "LOGIC ONE rollout", "Introduced LOGIC ONE for knowledge, learning and compliance across operations.", "Systems", -30, "Business sponsor", null, "self"],
+    ["project", "VIRTUE rollout", "Introduced VIRTUE for knowledge, learning and compliance across operations.", "Systems", -30, "Business sponsor", null, "self"],
     ["contribution", "Introduced weekly operations reviews", "A 30-minute weekly review of blockers, safety and delivery across teams.", "Process improvement", -120, null, "Blockers now raised days earlier.", "self"],
     ["contribution", "Coached shift supervisors on digital handovers", "Ran hands-on sessions so supervisors on both pilot sites could run handovers in VESPER.", "Mentorship", -20, null, "All 12 supervisors now run digital handovers.", "self"],
     ["contribution", "Shared VESPER lessons learned with Consulting", "Ran a lessons-learned session so consultants could reuse the rollout playbook.", "Knowledge sharing", -45, null, null, "self"],

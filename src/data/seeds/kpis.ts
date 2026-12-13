@@ -6,7 +6,7 @@ const TEMPLATE: Pick<KpiObjective, "title" | "description" | "focusArea" | "weig
   { title: "Deliver agreed annual objectives", description: "Complete the business objectives agreed for the year.", focusArea: "Objectives", weight: 25, target: 5, unit: "objectives", criteria: "Number of agreed objectives delivered and signed off by the sponsor." },
   { title: "Milestones delivered on time", description: "Deliver project and operational milestones on schedule.", focusArea: "Delivery & Execution", weight: 20, target: 95, unit: "%", criteria: "Share of milestones closed on or before the committed date in HiVE." },
   { title: "Peer collaboration score", description: "Work effectively across teams.", focusArea: "Collaboration", weight: 20, target: 4.5, unit: "/ 5", criteria: "Average 360° peer feedback score." },
-  { title: "Learning hours completed", description: "Grow capability through structured learning.", focusArea: "Capability Growth", weight: 15, target: 24, unit: "hours", criteria: "Learning hours recorded in LOGIC ONE and approved external training." },
+  { title: "Learning hours completed", description: "Grow capability through structured learning.", focusArea: "Capability Growth", weight: 15, target: 24, unit: "hours", criteria: "Learning hours recorded in VIRTUE and approved external training." },
   { title: "Client satisfaction (CSAT)", description: "Deliver value clients recognise.", focusArea: "Value & Impact", weight: 20, target: 90, unit: "%", criteria: "Average CSAT across engagements in the period." },
 ];
 

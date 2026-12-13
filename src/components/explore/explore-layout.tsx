@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { useCartStore } from "@/stores/cart-store";
 import { useSessionStore } from "@/stores/session-store";
 import type { OrganisationConfig } from "@/types/explore";
-import { LogicOneLogo } from "@/components/layout/brand";
+import { ProductLogo } from "@/components/layout/brand";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useBlobUrl } from "./explore-ui";
 import { AccountMenu } from "./experience-switcher";
@@ -187,7 +187,7 @@ export function ExploreFooter() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-xs text-slate md:px-10">
           <span>© {new Date().getFullYear()} {c?.name}. Demonstration content.</span>
-          <span className="flex items-center gap-2">Powered by <LogicOneLogo className="h-3.5" /></span>
+          <span className="flex items-center gap-2">Powered by <ProductLogo className="h-3.5" /></span>
         </div>
       </div>
     </footer>

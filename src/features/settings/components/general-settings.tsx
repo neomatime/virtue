@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { ConfirmationDialog } from "@/components/common/confirmation-dialog";
 import { QueryBoundary } from "@/components/common/states";
-import { LogicOneLogo } from "@/components/layout/brand";
+import { ProductLogo } from "@/components/layout/brand";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/display";
 import { FormField, Input, Select } from "@/components/ui/form-controls";
@@ -55,7 +55,7 @@ function Branding({ org }: { org: Organisation }) {
   const save = useAppMutation({ mutationFn: (brandAccent: string) => repositories.organisation.updateOrganisation({ brandAccent }), invalidate: ["organisation"], success: "Accent colour applied" });
   return (
     <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-      <div className="flex min-h-[120px] items-center justify-center border border-line bg-white p-6"><LogicOneLogo className="h-8" /></div>
+      <div className="flex min-h-[120px] items-center justify-center border border-line bg-white p-6"><ProductLogo className="h-8" /></div>
       <div className="space-y-4">
         <div className="grid items-center gap-2 sm:grid-cols-[120px_1fr]">
           <span className="text-sm text-graphite">Primary</span>
@@ -64,10 +64,10 @@ function Branding({ org }: { org: Organisation }) {
         <div className="grid items-center gap-2 sm:grid-cols-[120px_1fr]">
           <label htmlFor="accent" className="text-sm text-graphite">Accent Colour</label>
           <span className="flex items-center gap-2">
-            <input type="color" aria-label="Pick accent colour" value={valid ? accent : "#00a7a0"} onChange={(e) => setAccent(e.target.value)} className="size-9 cursor-pointer border border-line bg-white p-0.5" />
+            <input type="color" aria-label="Pick accent colour" value={valid ? accent : "#2f5d7c"} onChange={(e) => setAccent(e.target.value)} className="size-9 cursor-pointer border border-line bg-white p-0.5" />
             <Input id="accent" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-28 font-mono" aria-invalid={!valid} />
             <Button size="sm" variant="secondary" disabled={!valid || accent.toLowerCase() === org.brandAccent.toLowerCase()} pending={save.isPending} onClick={() => save.mutate(accent)}>Apply</Button>
-            <Button size="sm" variant="ghost" disabled={org.brandAccent.toLowerCase() === "#00a7a0"} onClick={() => { setAccent("#00A7A0"); save.mutate("#00A7A0"); }}>Reset</Button>
+            <Button size="sm" variant="ghost" disabled={org.brandAccent.toLowerCase() === "#2f5d7c"} onClick={() => { setAccent("#2F5D7C"); save.mutate("#2F5D7C"); }}>Reset</Button>
           </span>
         </div>
         <div className="grid items-center gap-2 sm:grid-cols-[120px_1fr]">

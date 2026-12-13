@@ -37,7 +37,7 @@ function MobileNavigation() {
 
 function ShellSkeleton() {
   return (
-    <div className="min-h-dvh" role="status" aria-label="Loading LOGIC ONE">
+    <div className="min-h-dvh" role="status" aria-label="Loading VIRTUE">
       <div className="flex h-20 items-center gap-6 border-b border-line px-11">
         <Skeleton className="h-7 w-48" />
         <Skeleton className="ml-auto h-12 w-[420px]" />

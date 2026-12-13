@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 test("redirects to sign-in without a demo session", async ({ page }) => {
   await page.goto("/overview");
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("knowledge, learning and compliance platform");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("knowledge, learning and organisational excellence");
 });
 
 test("every module is reachable from the floating sidebar and tabs", async ({ page }) => {

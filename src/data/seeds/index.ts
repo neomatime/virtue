@@ -160,7 +160,7 @@ export function createSeedData(now = new Date()): SeedData {
     [
       ["u-ayesha", "policy.published", "Policy", "pol-infosec", "Published Information Security Policy v3.0", 2],
       ["u-ayesha", "obligation.assigned", "ComplianceObligation", "obl-1", "Assigned policy acknowledgement to all employees", 2],
-      ["u-megan", "course.updated", "Course", "c-logic-one", "Updated LOGIC ONE Fundamentals lesson order", 6],
+      ["u-megan", "course.updated", "Course", "c-logic-one", "Updated VIRTUE Fundamentals lesson order", 6],
       ["u-pieter", "settings.updated", "Organisation", "org-himark", "Changed session timeout to 30 minutes", 9],
       ["u-lerato", "role.changed", "User", "u-tumi", "Granted Manager role to Tumi Sithole", 12],
       [CURRENT_USER_ID, "document.uploaded", "Document", "doc-1", "Uploaded HIMARK Code of Conduct v3", 0],
@@ -180,7 +180,7 @@ export function createSeedData(now = new Date()): SeedData {
       ["Microsoft Entra ID", "Single sign-on and user provisioning. Planned for the backend phase.", "Identity"],
       ["Microsoft 365", "SharePoint document sync, Outlook calendar and Teams notifications.", "Productivity"],
       ["HR Information System", "Employee records, departments and employment dates.", "HR"],
-      ["LOGIC ONE API", "REST API for reporting and partner integrations.", "API"],
+      ["VIRTUE API", "REST API for reporting and partner integrations.", "API"],
     ] as const
   ).map(([name, description, category], i) => ({
     id: `int-${i + 1}`,

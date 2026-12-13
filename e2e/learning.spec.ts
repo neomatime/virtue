@@ -11,7 +11,7 @@ test("module quizzes unlock the course in order and the final test awards compet
   await fastNetwork(page);
   await signIn(page);
   await page.goto("/learning/library/c-logic-one");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("LOGIC ONE Fundamentals");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("VIRTUE Fundamentals");
 
   const contents = page.getByRole("navigation", { name: "Course contents" });
   await expect(contents.getByText("Finish module 1 first")).toBeVisible();
@@ -80,7 +80,7 @@ test("module quizzes unlock the course in order and the final test awards compet
 
   // Passing the final test also issues the certificate.
   await page.goto("/learning/certifications");
-  await expect(page.getByRole("row", { name: /LOGIC ONE Fundamentals/ })).toBeVisible();
+  await expect(page.getByRole("row", { name: /VIRTUE Fundamentals/ })).toBeVisible();
 });
 
 test("content administrators can create a draft course with a lesson", async ({ page }) => {

@@ -176,7 +176,7 @@ test("administrators replace the hero background used across the product", async
   await signIn(page);
   await page.goto("/settings/branding");
   const panel = page.getByRole("region", { name: "Hero background" });
-  await expect(panel).toContainText("Using the default LOGIC ONE artwork");
+  await expect(panel).toContainText("Using the default VIRTUE artwork");
   await panel.getByLabel("Upload hero background").setInputFiles({ name: "client-hero.png", mimeType: "image/png", buffer: png });
   await expect(page.getByText("Hero background updated")).toBeVisible();
   await choose(page, panel.getByRole("combobox", { name: "Keep in view when cropped" }), "Centre");
@@ -191,9 +191,9 @@ test("administrators replace the hero background used across the product", async
 
   await page.goto("/settings/branding");
   await page.getByRole("region", { name: "Hero background" }).getByRole("button", { name: "Restore default" }).click();
-  await expect(page.getByRole("region", { name: "Hero background" })).toContainText("Using the default LOGIC ONE artwork");
+  await expect(page.getByRole("region", { name: "Hero background" })).toContainText("Using the default VIRTUE artwork");
   await page.goto("/overview");
-  await expect(page.locator("img.l1-hero-image").first()).toHaveAttribute("src", /logic-one-hero-background/);
+  await expect(page.locator("img.l1-hero-image").first()).toHaveAttribute("src", /virtue-background/);
 });
 
 test("administrators rebrand the product logo, tagline and sign-in background", async ({ page }) => {
@@ -240,7 +240,7 @@ test("administrators upload a dark-mode logo on its own and set the dark mode ba
   await expect(page.getByText("Dark mode colour updated")).toBeVisible();
 
   await page.goto("/overview");
-  // Light mode keeps the LOGIC ONE wordmark and white surfaces.
+  // Light mode keeps the VIRTUE wordmark and white surfaces.
   await expect(page.locator("html")).not.toHaveCSS("--color-white", "#1a0b2e");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
   await expect.poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue("--color-white"))).toBe("#1a0b2e");

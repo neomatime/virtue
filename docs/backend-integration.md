@@ -64,12 +64,12 @@ demo editor; connecting Microsoft 365 means implementing the same contract serve
    `DocumentRecord` stores the SharePoint `driveId` and `itemId`; versions come from SharePoint version history.
 2. **Sign-in.** Users sign in with Microsoft Entra ID. The API calls Microsoft Graph on behalf of the user
    (delegated permissions `Files.ReadWrite.All` and `Sites.ReadWrite.All`, admin-consented), so SharePoint
-   permissions are enforced as well as LOGIC ONE's `documents.manage`.
+   permissions are enforced as well as VIRTUE's `documents.manage`.
 3. **Open for editing.** `openForEditing` returns `{ mode: "microsoft365", editUrl }`. Get the URL from the drive
    item's `webUrl` with `?action=edit` (or a WOPI / Office for the web embed URL if you host through a WOPI
    host). The editor page embeds it full-screen; Word or Excel for the web saves changes back to SharePoint
    automatically and supports co-authoring. `saveEdit` is not used in this mode.
-4. **Allow embedding.** Add the LOGIC ONE origin to the tenant's allowed framing and set the LOGIC ONE
+4. **Allow embedding.** Add the VIRTUE origin to the tenant's allowed framing and set the VIRTUE
    Content-Security-Policy `frame-src` to the SharePoint host (e.g. `https://<tenant>.sharepoint.com`).
 5. **Convert to PDF.** `convertToPdf` downloads
    `GET /drives/{drive-id}/items/{item-id}/content?format=pdf` and uploads the result next to the original as
@@ -94,7 +94,7 @@ component is applied only when it is part of the signed agreement and is assesse
   avoid duplicating them; `TeamRepository`/`WorkRepository` are the seams.
   My Journey portfolio entries with `source: "hive"` are references to HiVE projects; today they are entered by hand
   and labelled "HiVE (simulated)". When connected, let employees pick a HiVE project (store its id, not a copy) and keep
-  LOGIC ONE usable with other project tools.
+  VIRTUE usable with other project tools.
 * **Microsoft 365:** documents (SharePoint), calendar, Teams notifications; Office preview service.
 * **HR system:** people, departments, employment dates (drive declaration due dates), leave (drives capacity).
 * **Signatures:** if legally binding signatures are required, integrate a qualified e-signature provider; current

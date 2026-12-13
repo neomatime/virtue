@@ -27,7 +27,7 @@ export function seedExplore(clock: SeedClock) {
         backgroundPosition: "49.9% 50.8%",
       },
     },
-    colours: { primary: "#0F1C2E", accent: "#00A7A0" },
+    colours: { primary: "#0B2742", accent: "#2F5D7C" },
     heroImage: { kind: "brand", alt: "Architectural monolith with a teal light wave" },
     description:
       "HIMARK is a consulting and technology firm that helps organisations in mining, resources and professional services run better. We combine operational expertise with purpose-built platforms to turn complex operations into clear, measurable performance.",
@@ -40,7 +40,7 @@ export function seedExplore(clock: SeedClock) {
       { title: "Partnership", description: "We succeed when our clients and colleagues succeed." },
     ],
     history:
-      "HIMARK began as a small operations advisory practice serving mining houses in Gauteng. Clients kept asking for the tools behind our methods, so we built them. Today our consultants, engineers and designers deliver advisory work alongside the HiVE, UNISON, TRACE, VESPER and LOGIC ONE platforms.",
+      "HIMARK began as a small operations advisory practice serving mining houses in Gauteng. Clients kept asking for the tools behind our methods, so we built them. Today our consultants, engineers and designers deliver advisory work alongside the HiVE, UNISON, TRACE, VESPER and VIRTUE platforms.",
     strategicDirection:
       "Our strategy focuses on three moves: deepen our mining and resources expertise, scale our platforms across Southern Africa, and invest in the capability of our people through structured learning and recognised qualifications.",
     leadershipPhilosophy:
@@ -50,11 +50,11 @@ export function seedExplore(clock: SeedClock) {
       { id: "ms-2", year: "2017", title: "First platform: TRACE", description: "Assessments and audits move from spreadsheets to software." },
       { id: "ms-3", year: "2020", title: "HiVE and UNISON launch", description: "Delivery and client management platforms built from our consulting methods." },
       { id: "ms-4", year: "2023", title: "VESPER for mining operations", description: "Field workflows and production reporting for mining clients." },
-      { id: "ms-5", year: "2026", title: "LOGIC ONE", description: "One home for knowledge, learning, compliance and performance." },
+      { id: "ms-5", year: "2026", title: "VIRTUE", description: "One home for knowledge, learning, compliance and performance." },
     ],
     divisions: [
       { id: "div-consulting", name: "Consulting Services", description: "Operational improvement, people and organisation, process and operating model." },
-      { id: "div-platforms", name: "Products & Platforms", description: "HiVE, UNISON, TRACE, VESPER and LOGIC ONE." },
+      { id: "div-platforms", name: "Products & Platforms", description: "HiVE, UNISON, TRACE, VESPER and VIRTUE." },
       { id: "div-digital", name: "Digital & Creative", description: "Digital presence, experience design and multimedia communications." },
       { id: "div-mining", name: "Mining & Resources", description: "Sector specialists for mining houses and their supply chains." },
     ],
@@ -273,7 +273,7 @@ export function seedExplore(clock: SeedClock) {
 
   const people: PeopleProfile[] = [
     person("pp-ceo", "Thandiwe Nkosi", "Chief Executive Officer", "Leadership", "Consulting Services", ["Strategy", "Mining operations", "Executive leadership"], "Thandiwe founded HIMARK after fifteen years in mining operations. She leads the firm's strategy and still spends time on client sites every month.", { leader: true, order: 1 }),
-    person("pp-cto", "Daniel Mokwena", "Chief Information Officer", "Leadership", "Products & Platforms", ["Platform architecture", "Data engineering", "Product strategy"], "Daniel leads the platforms division and the engineering teams behind HiVE, UNISON, TRACE, VESPER and LOGIC ONE.", { leader: true, order: 2 }),
+    person("pp-cto", "Daniel Mokwena", "Chief Information Officer", "Leadership", "Products & Platforms", ["Platform architecture", "Data engineering", "Product strategy"], "Daniel leads the platforms division and the engineering teams behind HiVE, UNISON, TRACE, VESPER and VIRTUE.", { leader: true, order: 2 }),
     person("pp-coo", "Sarah van der Merwe", "Chief Operating Officer", "Leadership", "Consulting Services", ["Delivery excellence", "Commercial management"], "Sarah makes sure every engagement is delivered well and every team has the capacity to do its best work.", { leader: true, order: 3 }),
     person("pp-john", "John Mathebula", "Head of Operations", "Operations", "Mining & Resources", ["Operations management", "VESPER rollouts", "Business analysis"], "John leads HIMARK's operations team and the VESPER field rollouts. He is completing an MBA at Wits.", { leader: true, userId: "u-john", order: 4 }),
     person("pp-ayesha", "Ayesha Patel", "Compliance Lead", "Compliance & Governance", "Consulting Services", ["POPIA", "Governance frameworks", "Policy design"], "Ayesha designs HIMARK's governance framework and advises clients on practical compliance.", { userId: "u-ayesha", order: 10 }),
@@ -281,7 +281,7 @@ export function seedExplore(clock: SeedClock) {
     person("pp-thabo", "Thabo Maseko", "Software Engineer (Backend)", "Engineering", "Products & Platforms", ["APIs", "AWS", "Integration"], "Thabo builds the integrations that connect HIMARK's platforms with client systems.", { userId: "u-thabo", order: 21 }),
     person("pp-kagiso", "Kagiso Lebone", "Consultant (Mining)", "Consulting", "Mining & Resources", ["Mining value chain", "Operational diagnostics"], "Kagiso works with mining clients on operational diagnostics and improvement roadmaps.", { userId: "u-kagiso", order: 22 }),
     person("pp-lerato", "Lerato Dlamini", "People Partner", "People", "Consulting Services", ["Talent development", "Organisation design"], "Lerato partners with teams on growth, development plans and wellbeing.", { userId: "u-lerato", order: 23 }),
-    person("pp-megan", "Megan Fourie", "Learning Designer", "People", "Digital & Creative", ["Instructional design", "Video learning"], "Megan designs the learning programmes in LOGIC ONE.", { userId: "u-megan", order: 24 }),
+    person("pp-megan", "Megan Fourie", "Learning Designer", "People", "Digital & Creative", ["Instructional design", "Video learning"], "Megan designs the learning programmes in VIRTUE.", { userId: "u-megan", order: 24 }),
     person("pp-anele", "Anele Zulu", "UX Designer", "Engineering", "Digital & Creative", ["Experience design", "Usability research"], "Anele designs the experiences behind HIMARK's products.", { userId: "u-anele", order: 25, publicVisible: false }),
     person("pp-sipho", "Sipho Ndlovu", "Delivery Analyst", "Operations", "Consulting Services", ["Delivery management", "Reporting"], "Sipho keeps client delivery on track and reporting clear.", { userId: "u-sipho", order: 26 }),
 
@@ -326,7 +326,7 @@ export function seedExplore(clock: SeedClock) {
   const img = (seed: number, alt: string) => ({ kind: "demo" as const, seed, alt });
   const culture: CultureItem[] = (
     [
-      ["story", "What 'autonomy with accountability' looks like on a Monday", "How our teams plan their own weeks and stay accountable to each other.", "No timesheets for the sake of it, no micromanagement. Each person plans their week in LOGIC ONE, flags blockers early and shares what they delivered. Managers focus on outcomes and on removing obstacles.", -12, "public", 11],
+      ["story", "What 'autonomy with accountability' looks like on a Monday", "How our teams plan their own weeks and stay accountable to each other.", "No timesheets for the sake of it, no micromanagement. Each person plans their week in VIRTUE, flags blockers early and shares what they delivered. Managers focus on outcomes and on removing obstacles.", -12, "public", 11],
       ["event", "HIMARK Summer Social 2026", "Our end-of-year gathering at the Cradle of Humankind.", "Teams from Johannesburg, Pretoria and Rustenburg came together for a day of hiking, a long lunch and the annual recognition awards.", -20, "public", 23],
       ["activity", "Rustenburg site day with the VESPER team", "Engineers spent a day on site with the supervisors who use VESPER.", "Nothing beats watching a shift handover in person. The day produced fourteen improvement ideas — six are already in the product.", -35, "public", 37],
       ["achievement", "Three new CBAP-certified analysts", "Congratulations to the team members who earned their CBAP this year.", "Our business analysis practice keeps growing. Three colleagues passed their CBAP exams with support from the HIMARK learning budget.", -48, "employees", 41],
@@ -379,7 +379,7 @@ export function seedExplore(clock: SeedClock) {
     vacancy("job-3", "Mining Operations Consultant", "Consulting", "Mining & Resources", "Rustenburg", "Permanent", "On-site", 14, "Help mining clients improve production, safety and reporting.", ["Run operational diagnostics on site", "Support VESPER implementations", "Coach supervisors on new workflows"], ["Mining engineering or operations background", "Valid driver's licence", "Willingness to travel to sites"]),
     vacancy("job-4", "UX Designer", "Engineering", "Digital & Creative", "Remote (South Africa)", "Fixed-term contract", "Remote", 35, "Design clear, calm experiences for enterprise users.", ["Run usability research with field users", "Design flows and prototypes", "Contribute to the design system"], ["Portfolio of product design work", "Experience with design systems"]),
     vacancy("job-5", "Graduate Programme 2027 — Consulting", "Consulting", "Consulting Services", "Johannesburg", "Graduate programme", "On-site", 45, "A two-year programme rotating through our consulting practices.", ["Rotate through three practices", "Complete the HIMARK foundations curriculum", "Work on real client engagements"], ["Degree in engineering, commerce or information systems (2026 graduates)", "Curiosity and strong communication"]),
-    vacancy("job-6", "Learning Experience Lead (internal)", "People", "Consulting Services", "Johannesburg", "Permanent", "Hybrid", 18, "Internal opportunity: lead learning design for LOGIC ONE.", ["Own the learning roadmap", "Lead content designers"], ["Instructional design leadership"], { audience: "employees" }),
+    vacancy("job-6", "Learning Experience Lead (internal)", "People", "Consulting Services", "Johannesburg", "Permanent", "Hybrid", 18, "Internal opportunity: lead learning design for VIRTUE.", ["Own the learning roadmap", "Lead content designers"], ["Instructional design leadership"], { audience: "employees" }),
     vacancy("job-7", "Data Engineer", "Engineering", "Products & Platforms", "Pretoria", "Permanent", "Hybrid", -5, "Build data pipelines for reporting across our platforms.", ["Build pipelines", "Model reporting data"], ["SQL and Python"], { status: "closed" }),
     vacancy("job-8", "Commercial Manager", "Leadership", "Consulting Services", "Johannesburg", "Permanent", "Hybrid", 40, "Draft vacancy awaiting approval.", ["Manage retainers and commercials"], ["Commercial management experience"], { status: "draft" }),
   ];
@@ -401,12 +401,12 @@ export function seedExplore(clock: SeedClock) {
   });
 
   const news: NewsArticle[] = [
-    article("news-1", "Introducing LOGIC ONE", "Company news", "Our new home for knowledge, learning, compliance and performance.", "Today we launched LOGIC ONE across HIMARK. It brings our documents, learning, compliance obligations and performance agreements into one calm, secure workspace — and it is the platform we will offer to clients next year.\n\nLOGIC ONE is built on a simple principle: autonomy with accountability.", -3, { featured: true, author: "Daniel Mokwena", seed: 501 }),
+    article("news-1", "Introducing VIRTUE", "Company news", "Our new home for knowledge, learning, compliance and performance.", "Today we launched VIRTUE across HIMARK. It brings our documents, learning, compliance obligations and performance agreements into one calm, secure workspace — and it is the platform we will offer to clients next year.\n\nVIRTUE is built on a simple principle: autonomy with accountability.", -3, { featured: true, author: "Daniel Mokwena", seed: 501 }),
     article("news-2", "VESPER phase 2 approved for Rustenburg", "Achievements", "Our mining client has approved the second phase of the VESPER rollout.", "Phase 1 was delivered two weeks early. Phase 2 extends field data capture to all ten workflows across both shafts.", -9, { seed: 512 }),
     article("news-3", "A note from our CEO on 2027 priorities", "Leadership updates", "Thandiwe Nkosi shares the three priorities for next year.", "Deepen our mining expertise, scale our platforms and invest in our people. Every team will see these priorities reflected in next year's KPI agreements.", -14, { author: "Thandiwe Nkosi", seed: 523 }),
     article("news-4", "Recognition awards 2026: the winners", "Recognition", "Celebrating colleagues who made an exceptional difference this year.", "Congratulations to this year's award winners across delivery, innovation and partnership.", -20, { seed: 534 }),
     article("news-5", "HIMARK Summer Social — save the date", "Events", "Join us on 12 December at the Cradle of Humankind.", "Transport departs from the Sandton office at 08:00. Families welcome.", -25, { audience: "employees", seed: 545 }),
-    article("news-6", "Updated Information Security Policy (v3.0)", "Announcements", "Please review and acknowledge the updated policy in LOGIC ONE.", "Version 3.0 introduces mandatory multi-factor authentication and a client data classification scheme.", -2, { audience: "employees", seed: 556 }),
+    article("news-6", "Updated Information Security Policy (v3.0)", "Announcements", "Please review and acknowledge the updated policy in VIRTUE.", "Version 3.0 introduces mandatory multi-factor authentication and a client data classification scheme.", -2, { audience: "employees", seed: 556 }),
     article("news-7", "HIMARK joins the Minerals Council digital forum", "Company news", "We will contribute to industry guidance on operational technology.", "Our CTO will represent HIMARK on the forum's working group for field data standards.", -40, { seed: 567 }),
     article("news-8", "Draft: Q1 2027 product roadmap", "Company news", "Draft article awaiting review.", "Draft content.", 0, { status: "draft", seed: 578 }),
   ];
@@ -436,7 +436,7 @@ export function seedExplore(clock: SeedClock) {
     product("prd-7", "Laptop Sleeve 14\"", "Work Essentials", "Felt-lined sleeve with a magnetic closure.", 549, [["14 inch", 8]], { employeePrice: 429, seed: 661 }),
     product("prd-8", "Desk Charging Stand", "Work Essentials", "Aluminium stand with wireless charging.", 799, [["One size", 0]], { seed: 671 }),
     product("prd-9", "10-Year Anniversary Edition Print", "Limited Editions", "Numbered architectural print celebrating ten years of HIMARK. Employees only.", 1200, [["A2 framed", 5]], { employeePrice: 650, employeeOnly: true, seed: 681 }),
-    product("prd-10", "LOGIC ONE Launch Cap", "Limited Editions", "Limited-run cap from the LOGIC ONE launch. Employees only.", 299, [["One size", 14]], { employeePrice: 199, employeeOnly: true, seed: 691 }),
+    product("prd-10", "VIRTUE Launch Cap", "Limited Editions", "Limited-run cap from the VIRTUE launch. Employees only.", 299, [["One size", 14]], { employeePrice: 199, employeeOnly: true, seed: 691 }),
   ];
 
   const orders: ShopOrder[] = [

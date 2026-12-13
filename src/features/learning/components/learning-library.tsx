@@ -22,7 +22,7 @@ const SECTIONS: { key: LearningCollection; description: string; icon: typeof Lay
   { key: "products", description: "Learn how to use and get the most from our platforms.", icon: Layers },
   { key: "commercial", description: "Understand our retainer models, scope, delivery and client experience.", icon: Briefcase },
   { key: "services", description: "Learn about our core consulting and creative service offerings.", icon: Box },
-  { key: "foundations", description: "Essential learning for all LOGIC ONE users.", icon: GraduationCap },
+  { key: "foundations", description: "Essential learning for all VIRTUE users.", icon: GraduationCap },
 ];
 
 function CourseTile({ course, compact }: { course: Course; compact: boolean }) {
@@ -69,7 +69,7 @@ export function LearningLibrary() {
   return (
     <LearningShell
       title="Learning Library"
-      description="All LOGIC ONE learning content in one place — products, commercial offerings, services and core enablement."
+      description="All VIRTUE learning content in one place — products, commercial offerings, services and core enablement."
       actions={
         author ? (
           <Button onClick={() => setCreating(true)}>

@@ -30,7 +30,7 @@ export function TimelineTab({ sources, employmentStart, orgName }: { sources: Jo
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]">
       <div className="space-y-5">
         <IntroCard icon={CalendarDays} title="My timeline" action={<Button variant="secondary" onClick={() => setEditing("new")}><Plus /> Add milestone</Button>}>
-          <p>Your journey at {orgName}: roles, milestones, growth and contributions, gathered from across LOGIC ONE.</p>
+          <p>Your journey at {orgName}: roles, milestones, growth and contributions, gathered from across VIRTUE.</p>
         </IntroCard>
         <JourneyCard title="Journey overview" icon={Layers}>
           <StatTiles items={[{ icon: CalendarDays, value: overview.years, label: `Years at ${orgName}` }, { icon: Briefcase, value: overview.roles, label: overview.roles === 1 ? "Role" : "Roles" }, { icon: TrendingUp, value: overview.milestones, label: "Key milestones" }, { icon: Star, value: overview.contributions, label: "Contributions" }]} />

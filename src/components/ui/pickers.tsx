@@ -7,7 +7,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /*
- * LOGIC ONE dropdown, date and time pickers.
+ * VIRTUE dropdown, date and time pickers.
  *
  * Each picker renders a hidden native element that carries `name`, `ref` and the
  * value, so it works both as a controlled component (`value`/`onChange`) and with
@@ -308,7 +308,7 @@ export const DateInput = React.forwardRef<HTMLInputElement, React.InputHTMLAttri
   );
 });
 
-/* Time picker (15-minute steps, LOGIC ONE dropdown) ------------------------------ */
+/* Time picker (15-minute steps, VIRTUE dropdown) ------------------------------ */
 
 const TIMES = Array.from({ length: (21 - 6) * 4 + 1 }, (_, i) => {
   const minutes = 6 * 60 + i * 15;

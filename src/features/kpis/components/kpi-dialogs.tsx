@@ -247,7 +247,7 @@ export function AttestationDialog({
         <DialogBody className="space-y-4">
           <div className="flex gap-3 border-l-[3px] border-amber-fg bg-amber-bg px-4 py-3 text-sm text-amber-fg">
             <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-            <span>Demo attestation. LOGIC ONE records your identity, intent, timestamp and the agreement version, but this prototype does not create a legally verified electronic signature.</span>
+            <span>Demo attestation. VIRTUE records your identity, intent, timestamp and the agreement version, but this prototype does not create a legally verified electronic signature.</span>
           </div>
           <dl className="grid grid-cols-[9rem_1fr] gap-y-1.5 text-sm">
             <dt className="text-slate">Signing as</dt>

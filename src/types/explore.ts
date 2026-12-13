@@ -158,7 +158,7 @@ export interface SupportContact {
 
 export type HeroFocus = "left" | "center" | "right";
 
-/** Replaces the LOGIC ONE product logo, name and tagline. Empty fields keep the LOGIC ONE defaults. */
+/** Replaces the VIRTUE product logo, name and tagline. Empty fields keep the VIRTUE defaults. */
 export interface ProductBranding {
   /** Product name, read out by screen readers. */
   name?: string | null;

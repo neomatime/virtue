@@ -25,7 +25,7 @@ export async function fastNetwork(page: Page) {
   });
 }
 
-/** Chooses an option from a LOGIC ONE dropdown (custom listbox, not a native select). */
+/** Chooses an option from a VIRTUE dropdown (custom listbox, not a native select). */
 export async function choose(page: Page, trigger: Locator, option: string | RegExp) {
   await trigger.click();
   await page.getByRole("option", { name: option, exact: typeof option === "string" }).click();

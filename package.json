@@ -2,7 +2,7 @@
   "name": "logic-one",
   "version": "0.1.0",
   "private": true,
-  "description": "LOGIC ONE - HIMARK knowledge, learning, compliance and performance platform (frontend prototype)",
+  "description": "VIRTUE - HIMARK knowledge, learning and organisational excellence platform (frontend prototype)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

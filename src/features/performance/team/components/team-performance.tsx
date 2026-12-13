@@ -47,7 +47,7 @@ export function UtilisationBar({ row }: { row: TeamMemberRow }) {
 
 function CapacityChart({ rows, healthy, approaching }: { rows: TeamMemberRow[]; healthy: number; approaching: number }) {
   const data = rows.filter((r) => r.capacity.utilisation !== null).map((r) => ({ name: `${r.user.firstName} ${r.user.lastName.charAt(0)}.`, value: Math.round(r.capacity.utilisation!), status: r.capacity.status }));
-  const colour = { over: "#b42318", approaching: "#e0a526", healthy: "#00a7a0", available: "#2fc3d5", unknown: "#8b96a3" } as const;
+  const colour = { over: "#b42318", approaching: "#e0a526", healthy: "var(--color-chart-2)", available: "var(--color-chart-4)", unknown: "var(--color-steel)" } as const;
   if (!data.length) return <p className="text-sm text-slate">No capacity data recorded yet.</p>;
   return (
     <div className="w-full" style={{ height: Math.max(180, data.length * 30) }} role="img" aria-label={`Capacity utilisation: ${data.map((d) => `${d.name} ${d.value}%`).join(", ")}`}>

@@ -150,7 +150,7 @@ export function qualifications(s: JourneySources): Qualification[] {
   const certified = new Set(s.certifications.filter((c) => c.userId === s.userId && c.courseId).map((c) => c.courseId));
   const courses: Qualification[] = s.competence
     .filter((r) => r.userId === s.userId && (r.status === "competent" || r.status === "completed") && r.awardedAt && !certified.has(r.courseId))
-    .map((r) => ({ id: `comp-${r.id}`, title: courseName(r.courseId), issuer: "LOGIC ONE Learning", date: r.awardedAt!, expiresAt: r.expiresAt, kind: "course", origin: "verified", source: r.status === "competent" ? "Competent" : "Completed", href: `/learning/library/${r.courseId}` }));
+    .map((r) => ({ id: `comp-${r.id}`, title: courseName(r.courseId), issuer: "VIRTUE Learning", date: r.awardedAt!, expiresAt: r.expiresAt, kind: "course", origin: "verified", source: r.status === "competent" ? "Competent" : "Completed", href: `/learning/library/${r.courseId}` }));
   const programmes: Qualification[] = s.externalTraining
     .filter((t) => t.userId === s.userId && t.status === "completed")
     .map((t) => ({ id: `ext-${t.id}`, title: t.programme, issuer: t.provider, date: t.completedAt ?? t.targetCompletion, kind: "programme", origin: "self", source: "Individual development", href: "/performance/individual-development" }));

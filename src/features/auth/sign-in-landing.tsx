@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/display";
 import { Label, Select } from "@/components/ui/form-controls";
-import { LogicOneLogo, useProductBrand } from "@/components/layout/brand";
+import { ProductLogo, useProductBrand } from "@/components/layout/brand";
 import { DEMO_ACCOUNTS, DEMO_USER_ID, useSessionStore } from "@/stores/session-store";
 
 const CAPABILITIES = [
@@ -49,19 +49,19 @@ export function SignInLanding() {
       <HeroBackground signIn className="-z-10 opacity-40 md:opacity-100" defaultPosition="object-[72%_center] md:object-right" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-white via-white/80 to-transparent lg:via-white/40" />
 
-      <header className="flex items-center gap-6 px-6 pt-10 md:px-[7.5vw] md:pt-12">
-        <LogicOneLogo className="h-8 md:h-9" />
+      <header className="flex flex-wrap items-center gap-x-6 gap-y-3 px-6 pt-10 md:px-[7.5vw] md:pt-12">
+        <ProductLogo className="h-10 md:h-12" />
         <span aria-hidden className="hidden h-8 w-px bg-line sm:block" />
-        <span className="tracking-label hidden text-xs font-medium text-navy uppercase sm:block">{tagline}</span>
+        <span className="tracking-label text-xs font-medium text-navy uppercase">{tagline}</span>
       </header>
 
       <section className="flex flex-1 flex-col justify-center px-6 py-14 md:px-[7.5vw]">
         <span aria-hidden className="mb-9 block h-[5px] w-[86px] bg-teal" />
         <h1 className="max-w-[820px] text-[38px] leading-[1.12] font-light tracking-[-0.02em] text-navy md:text-[54px]">
-          HIMARK&apos;s knowledge, learning and compliance platform.
+          HIMARK&apos;s platform for knowledge, learning and organisational excellence.
         </h1>
         <p className="mt-6 max-w-[620px] text-[17px] leading-relaxed text-slate md:text-xl">
-          A secure, centralised platform to manage company documents, deliver learning, ensure compliance and grow our people.
+          A secure, centralised platform for documents, learning, compliance, performance and growth across our organisation.
         </p>
         <div className="mt-10">
           <button
@@ -98,7 +98,7 @@ export function SignInLanding() {
       </section>
 
       <footer className="flex flex-wrap items-center gap-x-6 gap-y-2 px-6 pb-10 md:px-[7.5vw]">
-        <LogicOneLogo className="h-5" />
+        <ProductLogo className="h-6" />
         <span aria-hidden className="hidden h-6 w-px bg-line sm:block" />
         <span className="tracking-label text-[11px] font-medium text-slate">KNOWLEDGE. LEARNING. COMPLIANCE. PERFORMANCE.</span>
       </footer>
@@ -125,7 +125,7 @@ export function SignInLanding() {
             <Button variant="secondary" onClick={() => setOpen(false)}>
               Cancel
             </Button>
-            <Button onClick={continueDemo} pending={pending} pendingLabel="Opening LOGIC ONE">
+            <Button onClick={continueDemo} pending={pending} pendingLabel="Opening VIRTUE">
               Continue to demo
             </Button>
           </DialogFooter>

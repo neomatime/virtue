@@ -30,7 +30,7 @@ describe("course competence seeds", () => {
     }
   });
 
-  it("seeds a module quiz for every LOGIC ONE module", () => {
+  it("seeds a module quiz for every VIRTUE module", () => {
     const course = seed.courses.find((c) => c.id === "c-logic-one")!;
     const quizzes = seed.assessments.filter((a) => a.courseId === "c-logic-one" && a.kind === "module");
     expect(quizzes).toHaveLength(course.modules.length);

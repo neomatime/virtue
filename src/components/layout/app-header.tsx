@@ -22,13 +22,13 @@ import type { Notification } from "@/types/domain";
 import { AccountMenu } from "@/components/explore/experience-switcher";
 import { OrgWordmark } from "@/components/explore/explore-layout";
 import { useExploreConfig } from "@/features/explore/hooks";
-import { BrandLockup, LogicOneLogo } from "./brand";
+import { BrandLockup, ProductLogo } from "./brand";
 import { GlobalSearch } from "./global-search";
 import { ThemeToggle } from "./theme-toggle";
 
 /**
  * Workspace brand. When the organisation has uploaded its own wordmark (Settings → Branding),
- * show it beside the LOGIC ONE product logo; otherwise keep the LOGIC ONE lockup.
+ * show it beside the VIRTUE product logo; otherwise keep the VIRTUE lockup.
  */
 function WorkspaceBrand() {
   const config = useExploreConfig();
@@ -45,7 +45,7 @@ function WorkspaceBrand() {
     <span className="flex items-center gap-4">
       <OrgWordmark config={c} className="h-6 max-w-[180px]" />
       <span aria-hidden className="hidden h-7 w-px bg-line md:block" />
-      <LogicOneLogo className="hidden h-[18px] md:inline-block" />
+      <ProductLogo className="hidden h-[18px] md:inline-block" />
     </span>
   );
 }
@@ -155,7 +155,7 @@ export function AppHeader() {
         <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open navigation" onClick={() => setMobileNavOpen(true)}>
           <Menu className="size-5" />
         </Button>
-        <Link href="/overview" aria-label="LOGIC ONE overview" className="shrink-0">
+        <Link href="/overview" aria-label="VIRTUE overview" className="shrink-0">
           <WorkspaceBrand />
         </Link>
         <div className="flex flex-1 justify-end">
@@ -188,7 +188,7 @@ function HelpButton() {
       </Tooltip>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
-          <DialogHeader title="Help" description="Getting around LOGIC ONE." />
+          <DialogHeader title="Help" description="Getting around VIRTUE." />
           <DialogBody className="space-y-5 text-sm text-graphite">
             <div>
               <p className="font-medium text-navy">Keyboard shortcuts</p>
@@ -207,14 +207,14 @@ function HelpButton() {
             <div>
               <p className="font-medium text-navy">About this prototype</p>
               <p className="mt-2 leading-relaxed text-slate">
-                LOGIC ONE is running in demo mode. Records are fictional and stored only in this browser. Sign-in, email reminders, file storage and permissions
+                VIRTUE is running in demo mode. Records are fictional and stored only in this browser. Sign-in, email reminders, file storage and permissions
                 are simulated and will be provided by the backend phase. You can restore the original demo data from Settings &gt; General.
               </p>
             </div>
             <div>
               <p className="font-medium text-navy">Need more help?</p>
               <p className="mt-2 text-slate">
-                Start with the <Link className="text-teal-strong underline-offset-2 hover:underline" href="/learning/library/c-logic-one" onClick={() => setOpen(false)}>LOGIC ONE Fundamentals</Link> course.
+                Start with the <Link className="text-teal-strong underline-offset-2 hover:underline" href="/learning/library/c-logic-one" onClick={() => setOpen(false)}>VIRTUE Fundamentals</Link> course.
               </p>
             </div>
           </DialogBody>

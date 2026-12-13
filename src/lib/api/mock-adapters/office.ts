@@ -75,7 +75,7 @@ export const mockOfficeRepository: OfficeRepository = {
         mimeType: latest.mimeType,
         uploadedAt: nowIso(),
         uploadedBy: getMockActor(),
-        note: note?.trim() || `Edited in LOGIC ONE (${content.kind === "word" ? "Word" : "Excel"} demo editor)`,
+        note: note?.trim() || `Edited in VIRTUE (${content.kind === "word" ? "Word" : "Excel"} demo editor)`,
       };
       await drafts.insert({ documentId, version: nextVersion, content: safe, editedBy: getMockActor() }, "od");
       const saved = await documents.patch(documentId, { versions: [...doc.versions, version] });

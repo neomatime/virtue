@@ -1,32 +1,40 @@
 @import "tailwindcss";
 
-/* LOGIC ONE design tokens ------------------------------------------------ */
+/* VIRTUE design tokens ------------------------------------------------ */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-navy: #0f1c2e;
-  --color-ink: #16263a;
-  --color-slate: #586474;
-  --color-steel: #8b96a3;
-  --color-offwhite: #f7f8f5;
+  /*
+   * HIMARK corporate palette (HIMARK Brand Identity System, December 2026, v0.1):
+   * Deep Navy #0b2742 · Ocean Blue #2f5d7c · Pale Ocean #b7d0e3 · Ocean Slate #3e4b59
+   * Ink #0f1115 · Off-White #f7f6f3 · White #ffffff · Mist #edf3f7 · Line #d5dce0
+   * Token names are unchanged so components keep working; "teal" is the accent, now Ocean Blue.
+   * color-mix() values are tints of the colours above, never new hues.
+   */
+  --color-navy: #0b2742;
+  --color-ink: #0f1115;
+  --color-slate: #3e4b59;
+  --color-steel: color-mix(in srgb, #3e4b59 70%, #ffffff);
+  --color-offwhite: #f7f6f3;
   --color-cloud: #ffffff;
-  --color-teal: #00a7a0;
-  --color-teal-strong: #006b66;
-  --color-cyan: #2fc3d5;
-  --color-mist: #d9f4f2;
-  --color-mist-soft: #eef9f8;
-  --color-line: #e3e7eb;
-  --color-line-soft: #eff1f3;
-  --color-graphite: #202b36;
+  --color-teal: #2f5d7c;
+  --color-teal-strong: #2f5d7c;
+  --color-cyan: #b7d0e3;
+  --color-mist: #edf3f7;
+  --color-mist-soft: color-mix(in srgb, #edf3f7 65%, #ffffff);
+  --color-line: #d5dce0;
+  --color-line-soft: #edf3f7;
+  --color-graphite: #0f1115;
 
+  /* Semantic colours for warnings and errors are kept as they were. */
   --color-amber-bg: #fdf1d3;
   --color-amber-fg: #7a5200;
   --color-danger-bg: #fbe6e6;
   --color-danger-fg: #b42318;
-  --color-info-bg: #e5eef9;
-  --color-info-fg: #234e8a;
-  --color-neutral-bg: #eff1f3;
+  --color-info-bg: #edf3f7;
+  --color-info-fg: #2f5d7c;
+  --color-neutral-bg: #edf3f7;
 
   /* Hard-edge design: every radius token is 0. Only rounded-full remains for intrinsically circular elements. */
   --radius-xs: 0px;
@@ -38,8 +46,8 @@
   --radius-3xl: 0px;
   --radius-4xl: 0px;
 
-  --shadow-float: 0 10px 30px -12px rgb(15 28 46 / 0.18), 0 2px 6px -2px rgb(15 28 46 / 0.06);
-  --shadow-pop: 0 16px 40px -16px rgb(15 28 46 / 0.28), 0 2px 8px -2px rgb(15 28 46 / 0.08);
+  --shadow-float: 0 10px 30px -12px rgb(11 39 66 / 0.18), 0 2px 6px -2px rgb(11 39 66 / 0.06);
+  --shadow-pop: 0 16px 40px -16px rgb(11 39 66 / 0.28), 0 2px 8px -2px rgb(11 39 66 / 0.08);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -48,6 +56,14 @@
     0%, 100% { opacity: 1; }
     50% { opacity: 0.55; }
   }
+}
+
+:root {
+  --color-chart-1: #0b2742;
+  --color-chart-2: #2f5d7c;
+  --color-chart-3: color-mix(in srgb, #2f5d7c 55%, #b7d0e3);
+  --color-chart-4: #b7d0e3;
+  --color-chart-5: #d5dce0;
 }
 
 @layer base {
@@ -131,30 +147,35 @@
 
 .dark {
   color-scheme: dark;
-  --color-white: #0e1620;
-  --color-cloud: #0e1620;
-  --color-offwhite: #141e2a;
-  --color-navy: #e6ecf2;
-  --color-ink: #c9d3dd;
-  --color-graphite: #d3dbe3;
-  --color-slate: #9ba7b4;
-  --color-steel: #6e7a88;
-  --color-line: #253140;
-  --color-line-soft: #1b2633;
-  --color-mist: #0d3a38;
-  --color-mist-soft: #102a2b;
-  --color-teal-strong: #33c7bd;
+  --color-white: #0b2742;
+  --color-cloud: #0b2742;
+  --color-offwhite: color-mix(in srgb, #0b2742 93%, #ffffff);
+  --color-navy: #ffffff;
+  --color-ink: #edf3f7;
+  --color-graphite: #edf3f7;
+  --color-slate: #b7d0e3;
+  --color-steel: color-mix(in srgb, #b7d0e3 70%, #0b2742);
+  --color-line: color-mix(in srgb, #0b2742 78%, #b7d0e3);
+  --color-line-soft: color-mix(in srgb, #0b2742 88%, #b7d0e3);
+  --color-teal: #b7d0e3;
+  --color-teal-strong: #b7d0e3;
+  --color-cyan: #2f5d7c;
+  --color-mist: color-mix(in srgb, #2f5d7c 70%, #0b2742);
+  --color-mist-soft: color-mix(in srgb, #2f5d7c 35%, #0b2742);
   --color-amber-bg: #3a2e12;
   --color-amber-fg: #f0c869;
   --color-danger-bg: #3b1716;
   --color-danger-fg: #ff8a80;
-  --color-info-bg: #15263d;
-  --color-info-fg: #8db8f0;
-  --color-neutral-bg: #1b2633;
+  --color-info-bg: color-mix(in srgb, #2f5d7c 45%, #0b2742);
+  --color-info-fg: #b7d0e3;
+  --color-neutral-bg: color-mix(in srgb, #0b2742 88%, #b7d0e3);
+  --color-chart-1: #ffffff;
+  --color-chart-2: #b7d0e3;
+  --color-chart-3: color-mix(in srgb, #b7d0e3 55%, #2f5d7c);
+  --color-chart-4: #2f5d7c;
+  --color-chart-5: #3e4b59;
   --shadow-float: 0 10px 30px -12px rgb(0 0 0 / 0.6), 0 2px 6px -2px rgb(0 0 0 / 0.4);
   --shadow-pop: 0 16px 40px -16px rgb(0 0 0 / 0.7), 0 2px 8px -2px rgb(0 0 0 / 0.5);
 }
 .dark .l1-hero-image { opacity: 0.35; }
-.l1-logo { mix-blend-mode: multiply; }
 .dark .l1-product-logo { filter: brightness(0) invert(1); }
-.dark .l1-logo { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
