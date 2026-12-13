@@ -1,27 +1,17 @@
 "use client";
 
-import { BarChart3, FileText, Info, Layers, PlayCircle, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { HeroBackground } from "@/components/layout/hero-background";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader } from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/display";
 import { Label, Select } from "@/components/ui/form-controls";
-import { ProductLogo, useProductBrand } from "@/components/layout/brand";
+import { ProductLogo } from "@/components/layout/brand";
 import { DEMO_ACCOUNTS, DEMO_USER_ID, useSessionStore } from "@/stores/session-store";
-
-const CAPABILITIES = [
-  { icon: FileText, title: "Documents", text: "Store, organise and manage information." },
-  { icon: PlayCircle, title: "Learning", text: "Training, product knowledge and assessments." },
-  { icon: ShieldCheck, title: "Compliance", text: "Policies, declarations and obligations." },
-  { icon: BarChart3, title: "Performance", text: "KPIs, reviews and professional development." },
-  { icon: Layers, title: "Generate", text: "Create documents from approved templates.", future: true },
-];
 
 function MicrosoftMark() {
   return (
-    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden>
+    <svg width="26" height="26" viewBox="0 0 22 22" aria-hidden>
       <rect x="0" y="0" width="10" height="10" fill="#F25022" />
       <rect x="12" y="0" width="10" height="10" fill="#7FBA00" />
       <rect x="0" y="12" width="10" height="10" fill="#00A4EF" />
@@ -33,7 +23,6 @@ function MicrosoftMark() {
 export function SignInLanding() {
   const router = useRouter();
   const signIn = useSessionStore((s) => s.signIn);
-  const { tagline } = useProductBrand();
   const [open, setOpen] = useState(false);
   const [account, setAccount] = useState<string>(DEMO_USER_ID);
   const [pending, setPending] = useState(false);
@@ -45,63 +34,26 @@ export function SignInLanding() {
   };
 
   return (
-    <main id="main-content" className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-white">
-      <HeroBackground signIn className="-z-10 opacity-40 md:opacity-100" defaultPosition="object-[72%_center] md:object-right" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-white via-white/80 to-transparent lg:via-white/40" />
+    <main id="main-content" className="relative isolate flex min-h-dvh flex-col justify-center overflow-hidden bg-white">
+      <HeroBackground signIn className="-z-10" defaultPosition="object-[70%_bottom] md:object-right-bottom" />
+      {/* Narrow screens crop into the artwork, so it is washed out behind the words. */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-white via-white/85 to-white/20 md:hidden" />
 
-      <header className="flex flex-wrap items-center gap-x-6 gap-y-3 px-6 pt-10 md:px-[7.5vw] md:pt-12">
-        <ProductLogo className="h-10 md:h-12" />
-        <span aria-hidden className="hidden h-8 w-px bg-line sm:block" />
-        <span className="tracking-label text-xs font-medium text-navy uppercase">{tagline}</span>
-      </header>
-
-      <section className="flex flex-1 flex-col justify-center px-6 py-14 md:px-[7.5vw]">
-        <span aria-hidden className="mb-9 block h-[5px] w-[86px] bg-teal" />
-        <h1 className="max-w-[820px] text-[38px] leading-[1.12] font-light tracking-[-0.02em] text-navy md:text-[54px]">
-          HIMARK&apos;s platform for knowledge, learning and organisational excellence.
+      <div className="page-enter px-6 py-14 md:px-[9.5vw] md:pb-[12vh]">
+        <ProductLogo className="h-12 md:h-[clamp(56px,4.7vw,80px)]" />
+        <span aria-hidden className="mt-10 block h-1.5 w-[104px] bg-teal" />
+        <h1 className="mt-5 max-w-[500px] text-[18px] leading-[1.4] font-normal text-navy md:text-[23px]">
+          The organisational workspace for learning, knowledge and performance.
         </h1>
-        <p className="mt-6 max-w-[620px] text-[17px] leading-relaxed text-slate md:text-xl">
-          A secure, centralised platform for documents, learning, compliance, performance and growth across our organisation.
-        </p>
-        <div className="mt-10">
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="inline-flex h-[68px] w-full max-w-[440px] items-center justify-center gap-4 border border-line bg-white text-lg text-navy shadow-float transition-[border-color,box-shadow] duration-150 hover:border-steel hover:shadow-pop"
-          >
-            <MicrosoftMark />
-            Sign in with Microsoft
-          </button>
-          <p className="mt-3 flex items-center gap-2 text-xs text-slate">
-            <Info className="size-3.5" aria-hidden /> Prototype: Microsoft sign-in is not connected yet. A local demo session is used instead.
-          </p>
-        </div>
-
-        <ul className="mt-16 grid max-w-[980px] grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-line">
-          {CAPABILITIES.map(({ icon: Icon, title, text, future }, i) => (
-            <li key={title} className={i > 0 ? "lg:pl-6" : undefined}>
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-14 items-center justify-center bg-mist">
-                  <Icon className="size-7 text-navy" strokeWidth={1.4} />
-                </span>
-                {future ? (
-                  <Badge tone="teal" className="font-normal">
-                    Future
-                  </Badge>
-                ) : null}
-              </div>
-              <p className="mt-4 text-[17px] font-medium text-navy">{title}</p>
-              <p className="mt-1 text-sm leading-snug text-slate">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <footer className="flex flex-wrap items-center gap-x-6 gap-y-2 px-6 pb-10 md:px-[7.5vw]">
-        <ProductLogo className="h-6" />
-        <span aria-hidden className="hidden h-6 w-px bg-line sm:block" />
-        <span className="tracking-label text-[11px] font-medium text-slate">KNOWLEDGE. LEARNING. COMPLIANCE. PERFORMANCE.</span>
-      </footer>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="mt-11 flex h-[68px] w-full max-w-[473px] items-center justify-center gap-4 border border-line bg-white text-lg text-navy md:text-[21px] shadow-float transition-[border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-steel hover:shadow-pop"
+        >
+          <MicrosoftMark />
+          Sign in with Microsoft
+        </button>
+      </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent size="sm">

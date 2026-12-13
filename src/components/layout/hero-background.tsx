@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import type { HeroFocus } from "@/types/explore";
 
 export const DEFAULT_HERO_SRC = "/images/brand/virtue-background.webp";
+const DEFAULT_SIGN_IN_SRC = "/images/brand/virtue-sign-in.webp";
 
 const FOCUS: Record<HeroFocus, string> = { left: "object-left", center: "object-center", right: "object-right" };
 
@@ -28,5 +29,5 @@ export function HeroBackground({ className, defaultPosition, sizes = "100vw", pr
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={url} alt="" aria-hidden className={cn("l1-hero-image absolute inset-0 size-full object-cover", className, FOCUS[c?.heroFocus ?? "right"])} />;
   }
-  return <Image src={DEFAULT_HERO_SRC} alt="" aria-hidden fill priority={priority} sizes={sizes} className={cn("l1-hero-image object-cover", className, defaultPosition)} />;
+  return <Image src={signIn ? DEFAULT_SIGN_IN_SRC : DEFAULT_HERO_SRC} alt="" aria-hidden fill priority={priority} sizes={sizes} className={cn("l1-hero-image object-cover", className, defaultPosition)} />;
 }

@@ -294,7 +294,7 @@ function SignInPanel({ config, canEdit }: { config: OrganisationConfig; canEdit:
     onSuccess: (blobId) => save.mutate({ kind: "upload", blobId, alt: "Sign-in artwork" }),
   });
   return (
-    <SettingsPanel title="Sign-in page background" description="The landing page people see before they sign in. Leave it empty to use the hero background above." icon={LogIn}>
+    <SettingsPanel title="Sign-in page background" description="The landing page people see before they sign in. Leave it empty to use your hero background, or the VIRTUE sign-in artwork if you have not set one." icon={LogIn}>
       <div className="relative isolate h-44 overflow-hidden border border-line bg-white" role="img" aria-label="Sign-in background preview">
         <HeroBackground signIn sizes="600px" priority={false} className="-z-10" defaultPosition="object-right" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-white via-white/80 to-transparent" />
@@ -306,7 +306,7 @@ function SignInPanel({ config, canEdit }: { config: OrganisationConfig; canEdit:
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <UploadButtons label="Upload sign-in background" has={own} canEdit={canEdit} pending={upload.isPending || save.isPending} accept="image/png,image/jpeg,image/webp" onFile={(file) => upload.mutate(file)} onRemove={() => save.mutate(null)} removeLabel="Use the hero background" />
-        {!own ? <span className="text-xs text-slate">Using the hero background</span> : null}
+        {!own ? <span className="text-xs text-slate">{config.heroImage.kind === "upload" ? "Using the hero background" : "Using the VIRTUE artwork"}</span> : null}
       </div>
     </SettingsPanel>
   );

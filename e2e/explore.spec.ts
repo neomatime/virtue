@@ -207,7 +207,7 @@ test("administrators rebrand the product logo, tagline and sign-in background", 
   await product.getByLabel("Tagline beside the logo").fill("People & Policy");
   await product.getByRole("button", { name: "Save name & tagline" }).click();
   const signInPanel = page.getByRole("region", { name: "Sign-in page background" });
-  await expect(signInPanel).toContainText("Using the hero background");
+  await expect(signInPanel).toContainText("Using the VIRTUE artwork");
   await signInPanel.getByLabel("Upload sign-in background").setInputFiles({ name: "client-signin.png", mimeType: "image/png", buffer: png });
   await expect(page.getByText("Sign-in background updated")).toBeVisible();
 
