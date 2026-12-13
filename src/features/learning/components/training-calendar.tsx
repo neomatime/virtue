@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CalendarDays, MapPin, MoreHorizontal, Pencil, Plus, Trash2, User, Users } from "lucide-react";
+import { CalendarDays, List, MapPin, MoreHorizontal, Pencil, Plus, Trash2, User, Users } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -14,9 +14,11 @@ import { FormField, Input, Select } from "@/components/ui/form-controls";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/menus";
 import { useAppMutation, useCourses, useCurrentUser, usePermissions, useTrainingSessions } from "@/hooks/use-data";
 import { formatDate, formatTimeRange } from "@/lib/dates";
+import { cn } from "@/lib/utils";
 import { repositories } from "@/lib/repositories";
 import type { TrainingSession } from "@/types/domain";
 import { LearningShell } from "./learning-shell";
+import { TrainingMonth } from "./training-month";
 
 const schema = z
   .object({
@@ -134,6 +136,8 @@ export function TrainingCalendar() {
   const [dialog, setDialog] = useState<{ session?: TrainingSession } | null>(null);
   const [deleting, setDeleting] = useState<TrainingSession | null>(null);
   const [showPast, setShowPast] = useState(false);
+  const [view, setView] = useState<"list" | "calendar">("list");
+  const [viewingId, setViewingId] = useState<string | null>(null);
   const register = useAppMutation({
     mutationFn: (v: { id: string; on: boolean }) => repositories.learning.setRegistration(v.id, v.on),
     invalidate: ["learning"],
@@ -141,15 +145,65 @@ export function TrainingCalendar() {
   });
   const remove = useAppMutation({ mutationFn: (id: string) => repositories.learning.deleteSession(id), invalidate: ["learning"], success: "Session cancelled" });
 
+  const actions = (s: TrainingSession) => {
+    const registered = !!user && s.registeredUserIds.includes(user.id);
+    const full = s.registeredUserIds.length >= s.capacity;
+    return (
+      <div className="flex items-center gap-2">
+        {new Date(s.endsAt) < new Date() ? (
+          <Badge>Completed</Badge>
+        ) : (
+          <Button
+            variant={registered ? "secondary" : "primary"}
+            size="sm"
+            disabled={!registered && full}
+            pending={register.isPending && register.variables?.id === s.id}
+            onClick={() => register.mutate({ id: s.id, on: !registered })}
+          >
+            {registered ? "Cancel registration" : full ? "Full" : "Register"}
+          </Button>
+        )}
+        {manage ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger className="p-1.5 hover:bg-line-soft" aria-label={`Actions for ${s.title}`}>
+              <MoreHorizontal className="size-5" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem onSelect={() => { setViewingId(null); setDialog({ session: s }); }}><Pencil /> Edit session</DropdownMenuItem>
+              <DropdownMenuItem destructive onSelect={() => { setViewingId(null); setDeleting(s); }}><Trash2 /> Cancel session</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : null}
+      </div>
+    );
+  };
+  // Read the open session from the query so registering updates the dialog.
+  const viewing = sessions.data?.find((s) => s.id === viewingId);
+
   return (
     <LearningShell
       title="Training Calendar"
       description="View upcoming sessions and register."
       actions={
         <>
-          <Button variant="secondary" onClick={() => setShowPast((p) => !p)} aria-pressed={showPast}>
-            {showPast ? "Hide past sessions" : "Show past sessions"}
-          </Button>
+          <div role="group" aria-label="View" className="flex border border-line bg-white p-0.5">
+            {([["list", "List", List], ["calendar", "Calendar", CalendarDays]] as const).map(([value, label, Icon]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={view === value}
+                onClick={() => setView(value)}
+                className={cn("flex h-9 items-center gap-2 px-3 text-sm transition-colors duration-300", view === value ? "bg-navy text-white" : "text-slate hover:text-navy")}
+              >
+                <Icon className="size-4" aria-hidden /> {label}
+              </button>
+            ))}
+          </div>
+          {view === "list" ? (
+            <Button variant="secondary" onClick={() => setShowPast((p) => !p)} aria-pressed={showPast}>
+              {showPast ? "Hide past sessions" : "Show past sessions"}
+            </Button>
+          ) : null}
           {manage ? (
             <Button onClick={() => setDialog({})}>
               <Plus /> Schedule Session
@@ -160,6 +214,7 @@ export function TrainingCalendar() {
     >
       <QueryBoundary queries={[sessions]} skeleton={<ListSkeleton rows={5} />}>
         {() => {
+          if (view === "calendar") return <TrainingMonth sessions={sessions.data!} userId={user?.id} onSelect={(s) => setViewingId(s.id)} />;
           const now = new Date();
           const list = sessions.data!.filter((s) => showPast || new Date(s.endsAt) >= now).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
           if (list.length === 0) return <div className="border border-line bg-white"><EmptyState icon={CalendarDays} title="No upcoming sessions" description="New training sessions will appear here." /></div>;
@@ -172,8 +227,6 @@ export function TrainingCalendar() {
                   <ul className="divide-y divide-line border border-line bg-white">
                     {list.filter((s) => formatDate(s.startsAt, "MMMM yyyy") === month).map((s) => {
                       const registered = !!user && s.registeredUserIds.includes(user.id);
-                      const past = new Date(s.endsAt) < now;
-                      const full = s.registeredUserIds.length >= s.capacity;
                       return (
                         <li key={s.id} className="flex flex-col gap-4 p-4 md:flex-row md:items-center">
                           <div className="flex size-16 shrink-0 flex-col items-center justify-center bg-mist text-navy">
@@ -192,32 +245,7 @@ export function TrainingCalendar() {
                               <span className="flex items-center gap-1"><Users className="size-3.5" aria-hidden /> {s.registeredUserIds.length}/{s.capacity} seats</span>
                             </p>
                           </div>
-                          <div className="flex items-center gap-2">
-                            {past ? (
-                              <Badge>Completed</Badge>
-                            ) : (
-                              <Button
-                                variant={registered ? "secondary" : "primary"}
-                                size="sm"
-                                disabled={!registered && full}
-                                pending={register.isPending && register.variables?.id === s.id}
-                                onClick={() => register.mutate({ id: s.id, on: !registered })}
-                              >
-                                {registered ? "Cancel registration" : full ? "Full" : "Register"}
-                              </Button>
-                            )}
-                            {manage ? (
-                              <DropdownMenu>
-                                <DropdownMenuTrigger className="p-1.5 hover:bg-line-soft" aria-label={`Actions for ${s.title}`}>
-                                  <MoreHorizontal className="size-5" />
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent>
-                                  <DropdownMenuItem onSelect={() => setDialog({ session: s })}><Pencil /> Edit session</DropdownMenuItem>
-                                  <DropdownMenuItem destructive onSelect={() => setDeleting(s)}><Trash2 /> Cancel session</DropdownMenuItem>
-                                </DropdownMenuContent>
-                              </DropdownMenu>
-                            ) : null}
-                          </div>
+                          {actions(s)}
                         </li>
                       );
                     })}
@@ -228,6 +256,25 @@ export function TrainingCalendar() {
           );
         }}
       </QueryBoundary>
+      <Dialog open={!!viewing} onOpenChange={(o) => !o && setViewingId(null)}>
+        <DialogContent>
+          {viewing ? (
+            <>
+              <DialogHeader title={viewing.title} description={`${formatDate(viewing.startsAt, "EEEE, d MMMM yyyy")} · ${formatTimeRange(viewing.startsAt, viewing.endsAt)}`} />
+              <DialogBody className="space-y-3 text-sm text-graphite">
+                <p className="flex flex-wrap gap-2">
+                  <Badge tone={viewing.category === "Compliance" ? "amber" : viewing.category === "Performance" ? "info" : "teal"}>{viewing.category}</Badge>
+                  {user && viewing.registeredUserIds.includes(user.id) ? <Badge tone="success">Registered</Badge> : null}
+                </p>
+                <p className="flex items-center gap-2"><MapPin className="size-4 text-slate" aria-hidden /> {viewing.location}</p>
+                <p className="flex items-center gap-2"><User className="size-4 text-slate" aria-hidden /> {viewing.facilitator}</p>
+                <p className="flex items-center gap-2"><Users className="size-4 text-slate" aria-hidden /> {viewing.registeredUserIds.length}/{viewing.capacity} seats</p>
+              </DialogBody>
+              <DialogFooter>{actions(viewing)}</DialogFooter>
+            </>
+          ) : null}
+        </DialogContent>
+      </Dialog>
       <SessionDialog open={!!dialog} onOpenChange={(o) => !o && setDialog(null)} session={dialog?.session} />
       <ConfirmationDialog
         open={!!deleting}
